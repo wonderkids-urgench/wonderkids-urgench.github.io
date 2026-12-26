@@ -1,1 +1,3 @@
-# wonderkids-urgench.github.io
+# Wonder Kids
+
+Сайт детского сада Wonder Kids, Ургенч.
