@@ -21,7 +21,7 @@ export function age(b){return TODAY.slice(0,4)-b.slice(0,4)-(TODAY.slice(5)<b.sl
 export function cubes(c,pays,act){return `<div class="cubes">${Array.from({length:c.months},(_x,i)=>{const m=addM(c.date,i),s=pays.filter(p=>p.month===m).reduce((q,p)=>q+p.sum,0),z=s>=c.monthly?'ok':s?'part':'',l=`${my(m)}: ${som(s)} / ${som(c.monthly)}`,q=`${z==='ok'?`<i>${I.ok}</i>`:''}${t.ms[mo(m)]}`;return act?`<button class="cu ${z}" data-a="${act}" data-m="${m}" aria-label="${l}">${q}</button>`:`<div class="cu ${z}" role="img" aria-label="${l}">${q}</div>`}).join('')}</div>`}
 // К оплате за начавшиеся месяцы; late: только просроченное (за месяц платят с 1 по 10 число)
 export const dueNow=(c,p,late)=>{const n=Math.min(c.months,Math.max(0,(TODAY.slice(0,4)-c.date.slice(0,4))*12+mo(TODAY)-mo(c.date)+(late&&TODAY.slice(8)<='10'?0:1)));return Math.max(0,c.monthly*n-p)};
-export const by10=()=>{const d=dl(TODAY.slice(0,8)+'10');return _('Оплатить до '+d,d+'gacha toʻlash kerak')};
+export const by10=()=>{const d=dl(TODAY.slice(0,8)+'10');return _('Оплатить до '+d,d+'gacha toʻlang')};
 export const photo=c=>c.photo?`<img class="ph" src="${src(c.photo)}" alt="${esc(c.first)}">`:`<span class="ph no"><svg viewBox="262 34 776 722" aria-hidden="true">${glyph('#F8F1E4')}</svg></span>`;
 const dname=o=>o.n?esc(o.n):t.dk[o.k]+(o.k==='contract'&&DB.contract?' № '+esc(DB.contract.no):'');
 const pr=q=>{const m=Math.min(...q.v.map(v=>v.price));return `${q.v.length>1&&t.from2?t.from2+' ':''}${som(m)}${q.v.length>1&&!t.from2?' dan':''} ${q.kind===3?t.mo:''}`};
