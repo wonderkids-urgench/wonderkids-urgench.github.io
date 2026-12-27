@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wonder Kids</title>
+<meta name="robots" content="noindex">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Lora:wght@500;600&family=Baloo+2:wght@800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="app" id="app">
+  <div class="splash" id="splash" aria-hidden="true"></div>
+  <header class="top"><span class="mark"></span><b>Wonder Kids<small id="sub">Kindergarten</small></b>
+    <div class="lang" role="group" aria-label="Til / Язык"><button data-l="ru">RU</button><button data-l="uz">UZ</button></div></header>
+  <main class="scr" id="scr"></main>
+  <nav class="nav" id="nav" hidden></nav>
+  <div class="veil" id="veil"></div>
+  <section class="sheet" id="sheet" role="dialog" aria-modal="true" tabindex="-1"></section>
+  <section class="view" id="view" role="dialog" aria-modal="true" tabindex="-1"></section>
+  <div class="toast" id="toast" role="status"></div>
+</div>
+<script src="config.js"></script>
+<script type="module" src="main.js"></script>
+</body>
+</html>
