@@ -1,6 +1,6 @@
 // Экраны сотрудников: воспитатель, медсестра, администрация, руководитель
-import {$,I,NAV,nav7,ME,L,t,TODAY,_,pl,esc,som,dot,dow,mo,addD,addM,dl,my,hm,buz,good,api,run,head,open,close,toast,field,chips,vals,ava,src,setBoy} from './lib.js';
-import {cubes,dueNow,by10,photo,age,docList,docView,books,badFile,medLine,reasons,why,whys} from './parent.js';
+import {$,I,NAV,nav7,ME,L,t,TODAY,_,pl,esc,som,dot,dow,mo,addD,addM,dl,my,hm,buz,good,api,run,head,open,close,toast,field,chips,vals,ava,src,setBoy} from './lib.js?v=5dd7e5c7';
+import {cubes,dueNow,by10,photo,age,docList,docView,books,badFile,medLine,reasons,why,whys} from './parent.js?v=5dd7e5c7';
 let D={},q='',grp=0,wk='',K=null,form=null;
 const role=()=>ME.staff.role,nm=k=>esc(k.last+' '+k.first),gn=id=>{const g=ME.groups.find(x=>x.id===id);return g?g[L]:''},he=(k,m,f)=>k.sex==='m'?m:f;
 export const roleName=r=>({teacher:_('Воспитатель','Tarbiyachi'),nurse:_('Медсестра','Hamshira'),admin:_('Администрация','Maʼmuriyat'),director:_('Руководитель','Rahbar')}[r]);
