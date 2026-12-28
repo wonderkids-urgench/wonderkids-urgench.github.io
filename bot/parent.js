@@ -1,5 +1,5 @@
 // Кабинет родителя
-import {$,tg,T,LOGO,I,glyph,NAV,paper,L,t,TODAY,_,pl,esc,som,dot,dow,mo,addD,addM,dimS,dl,my,hm,buz,good,src,api,run,head,open,close,toast,block,field,vals,setBoy} from './lib.js?v=590335cd';
+import {$,tg,T,LOGO,I,glyph,NAV,paper,L,t,TODAY,_,pl,esc,som,dot,dow,mo,addD,addM,dimS,dl,my,hm,buz,good,src,api,run,head,open,close,toast,block,field,vals,setBoy} from './lib.js?v=c459f594';
 export let DB=null;let kidId=0,mi='',flt='all';
 export const nav=()=>[['kid',t.nav[0],NAV[0]],['cal',t.nav[1],NAV[1]],['srv',t.nav4,NAV[2]],['alb',t.nav[2],NAV[3]],['doc',t.dc,NAV[4]]];
 export async function load(id=kidId){const d=await api('parent',{kid:id});kidId=id;DB=d;DB.open=new Set(d.open);DB.V=Object.fromEntries(d.visits.map(v=>[v.day,v]));setBoy(d.child.sex==='m');mi=mi||TODAY.slice(0,8)+'01'}
@@ -26,8 +26,9 @@ export const photo=c=>c.photo?`<img class="ph" src="${src(c.photo)}" alt="${esc(
 const dname=o=>o.n?esc(o.n):t.dk[o.k]+(o.k==='contract'&&DB.contract?' № '+esc(DB.contract.no):'');
 // Книги садика: родителю путеводитель, сотрудникам ещё и программа. Первой идёт кнопка на языке кабинета
 const BK={program:['Программа садика','Bogʻcha dasturi','Цели, календарь и план каждой недели для всех групп.','Barcha guruhlar uchun maqsadlar, taqvim va har haftalik reja.'],family:['Путеводитель для семьи','Oila uchun qoʻllanma','Чего ожидать от садика и как помочь ребёнку расти.','Bogʻchadan nima kutish va bolaning oʻsishiga qanday yordam berish.']};
-export const books=A=>A.map(b=>{const n=BK[b.id],ru=`<button class="btn BTN" lang="ru" data-a="dopen" data-u="${esc(b.ru)}">На русском</button>`,uz=`<button class="btn BTN" lang="uz" data-a="dopen" data-u="${esc(b.uz)}">Oʻzbekcha</button>`;
-return `<section class="w bk ${b.id}"><img src="img/book-${b.id}-${L}.webp" alt=""><div><h2>${_(n[0],n[1])}</h2><p>${_(n[2],n[3])}</p><small>PDF, ${_(b.pages+' '+pl(b.pages,'страница','страницы','страниц'),b.pages+' bet')}</small></div><div class="duo">${_(ru,uz).replace('BTN','lite')+_(uz,ru).replace('BTN','soft')}</div></section>`}).join('');
+export const bookCard=(k,b,h,p,small,more='')=>{const ru=`<button class="btn BTN" lang="ru" data-a="dopen" data-u="${esc(b.ru)}">На русском</button>`,uz=`<button class="btn BTN" lang="uz" data-a="dopen" data-u="${esc(b.uz)}">Oʻzbekcha</button>`;
+return `<section class="w bk ${k}"><img src="img/book-${k}-${L}.webp" alt=""><div><h2>${h}</h2><p>${p}</p><small>${small}</small></div><div class="duo">${_(ru,uz).replace('BTN','lite')+_(uz,ru).replace('BTN','soft')}</div>${more}</section>`};
+export const books=A=>A.map(b=>{const n=BK[b.id];return bookCard(b.id,b,_(n[0],n[1]),_(n[2],n[3]),`PDF, ${_(b.pages+' '+pl(b.pages,'страница','страницы','страниц'),b.pages+' bet')}`)}).join('');
 const pr=q=>{const m=Math.min(...q.v.map(v=>v.price));return `${q.v.length>1&&t.from2?t.from2+' ':''}${som(m)}${q.v.length>1&&!t.from2?' dan':''} ${q.kind===3?t.mo:''}`};
 const wdn=s=>s===TODAY?t.today:t.wd[dow(s)]+(mo(s)===mo(TODAY)?'':', '+t.ms[mo(s)]);
 const cls=q=>'c-'+(q.code||'n'+q.id%3),img=q=>`img/${q.img}.webp`;
