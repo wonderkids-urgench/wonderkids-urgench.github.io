@@ -1,6 +1,6 @@
-import {$,tg,mark,glyph,LOGO,ME,L,t,_,esc,api,run,open,close,isOpen,setLang,setMe,setBoy,toast,block,head} from './lib.js?v=5dd7e5c7';
-import * as P from './parent.js?v=5dd7e5c7';
-import * as S from './staff.js?v=5dd7e5c7';
+import {$,tg,mark,glyph,LOGO,ME,L,t,_,esc,api,run,open,close,isOpen,setLang,setMe,setBoy,toast,block,head} from './lib.js?v=590335cd';
+import * as P from './parent.js?v=590335cd';
+import * as S from './staff.js?v=590335cd';
 let mode='',tab='',at=0;                     // mode: staff или id ребёнка
 const V=()=>mode==='staff'?S:P;
 const ui={cur:()=>tab,draw,tab:k=>show(k)};
@@ -8,7 +8,7 @@ const PA=P.acts(ui),SA=S.acts(ui);
 function draw(top){if(!mode)return;const v=V(),n=v.nav(),who=[...(ME.staff?[['staff',S.roleName(ME.staff.role)]]:[]),...ME.kids.map(k=>[k.id,esc(k.first)])];
   $('scr').innerHTML=(who.length>1?`<div class="ch scrollx who1">${who.map(([k,l])=>`<button data-a="as" data-k="${k}" aria-pressed="${String(k)===String(mode)}">${l}</button>`).join('')}</div>`:'')+v.W[tab]();if(top)$('scr').scrollTop=0;$('scr').classList.toggle('still',!top);
   $('sub').textContent=mode==='staff'?S.roleName(ME.staff.role):'Kindergarten';
-  $('nav').hidden=!n.length;$('nav').style.gridTemplateColumns=`repeat(${n.length||1},minmax(0,1fr))`;
+  $('nav').hidden=n.length<2;$('nav').style.gridTemplateColumns=`repeat(${n.length||1},minmax(0,1fr))`;
   $('nav').innerHTML=n.map(([k,l,i])=>`<button data-a="tab" data-k="${k}" ${k===tab?'aria-current="page"':''}><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.300" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${i}</svg>${l}</button>`).join('')}
 async function show(k){close();$('toast').classList.remove('o');return run(async()=>{if(mode==='staff')await S.load(k);tab=k;at=Date.now();draw(1);return true})}
 async function as(m){return run(async()=>{const k=m==='staff'?S.home():'kid';if(m==='staff')await S.load(k);else await P.load(+m);mode=String(m);tab=k;at=Date.now();draw(1);return true})}
