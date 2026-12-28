@@ -1,5 +1,5 @@
 // Кабинет родителя
-import {$,tg,T,LOGO,I,glyph,NAV,paper,L,t,TODAY,_,esc,som,dot,dow,mo,addD,addM,dimS,dl,my,hm,buz,good,src,api,run,head,open,close,toast,block,field,vals,setBoy} from './lib.js';
+import {$,tg,T,LOGO,I,glyph,NAV,paper,L,t,TODAY,_,pl,esc,som,dot,dow,mo,addD,addM,dimS,dl,my,hm,buz,good,src,api,run,head,open,close,toast,block,field,vals,setBoy} from './lib.js';
 export let DB=null;let kidId=0,mi='',flt='all';
 export const nav=()=>[['kid',t.nav[0],NAV[0]],['cal',t.nav[1],NAV[1]],['srv',t.nav4,NAV[2]],['alb',t.nav[2],NAV[3]],['doc',t.dc,NAV[4]]];
 export async function load(id=kidId){const d=await api('parent',{kid:id});kidId=id;DB=d;DB.open=new Set(d.open);DB.V=Object.fromEntries(d.visits.map(v=>[v.day,v]));setBoy(d.child.sex==='m');mi=mi||TODAY.slice(0,8)+'01'}
@@ -24,6 +24,10 @@ export const dueNow=(c,p,late)=>{const n=Math.min(c.months,Math.max(0,(TODAY.sli
 export const by10=()=>{const d=dl(TODAY.slice(0,8)+'10');return _('Оплатить до '+d,d+'gacha toʻlang')};
 export const photo=c=>c.photo?`<img class="ph" src="${src(c.photo)}" alt="${esc(c.first)}">`:`<span class="ph no"><svg viewBox="262 34 776 722" aria-hidden="true">${glyph('#F8F1E4')}</svg></span>`;
 const dname=o=>o.n?esc(o.n):t.dk[o.k]+(o.k==='contract'&&DB.contract?' № '+esc(DB.contract.no):'');
+// Книги садика: родителю путеводитель, сотрудникам ещё и программа. Первой идёт кнопка на языке кабинета
+const BK={program:['Программа садика','Bogʻcha dasturi','Цели, календарь и план каждой недели для всех групп.','Barcha guruhlar uchun maqsadlar, taqvim va har haftalik reja.'],family:['Путеводитель для семьи','Oila uchun qoʻllanma','Чего ожидать от садика и как помочь ребёнку расти.','Bogʻchadan nima kutish va bolaning oʻsishiga qanday yordam berish.']};
+export const books=A=>A.map(b=>{const n=BK[b.id],ru=`<button class="btn BTN" lang="ru" data-a="dopen" data-u="${esc(b.ru)}">На русском</button>`,uz=`<button class="btn BTN" lang="uz" data-a="dopen" data-u="${esc(b.uz)}">Oʻzbekcha</button>`;
+return `<section class="w bk ${b.id}"><img src="img/book-${b.id}-${L}.webp" alt=""><div><h2>${_(n[0],n[1])}</h2><p>${_(n[2],n[3])}</p><small>PDF, ${_(b.pages+' '+pl(b.pages,'страница','страницы','страниц'),b.pages+' bet')}</small></div><div class="duo">${_(ru,uz).replace('BTN','lite')+_(uz,ru).replace('BTN','soft')}</div></section>`}).join('');
 const pr=q=>{const m=Math.min(...q.v.map(v=>v.price));return `${q.v.length>1&&t.from2?t.from2+' ':''}${som(m)}${q.v.length>1&&!t.from2?' dan':''} ${q.kind===3?t.mo:''}`};
 const wdn=s=>s===TODAY?t.today:t.wd[dow(s)]+(mo(s)===mo(TODAY)?'':', '+t.ms[mo(s)]);
 const cls=q=>'c-'+(q.code||'n'+q.id%3),img=q=>`img/${q.img}.webp`;
@@ -37,7 +41,7 @@ ${k?`<section class="w pay"><div class="h"><div><span class="cap">${t.left}</spa
 ${cubes(k,DB.payments)}${due?`<div class="due"><span>${dueNow(k,p,1)?_('К оплате сейчас','Hozir toʻlash kerak'):by10()}</span><b class="num">${som(due)} ${t.cur}</b></div>`:''}<button class="more" data-a="hist">${t.hist} (${DB.payments.length})</button></section>`:`<section class="w pay"><p>${t.nocon}</p></section>`}
 <button class="w att" data-a="cal"><h2>${t.att}</h2><div class="t num">${x.a!=null?hm(x.b??x.a):'–'}</div><p>${x.a!=null?`${x.b!=null?t.went:t.came} ${t.today}`:x.off?t.nob:t.nomark}</p><div class="week">${[0,1,2,3,4].map(i=>{const q=day(addD(mon,i));return `<i class="${q&&!q.wait?q.off?'off':'on':''}">${t.wd[i]}</i>`}).join('')}</div><p style="margin-top:12px">${b?t.inm(L==='ru'?t.mp[mo(m)]:t.mon[mo(m)],a,b):''}</p><img src="img/clock.webp" alt=""></button>
 <button class="w ext" data-a="tab" data-k="srv"><h2>${t.sv}</h2><div class="t num">${som(price('paid'))}<small> ${t.cur}</small></div><p>${t.xp}</p><p class="ln2">${t.home(times(k=>k==='late'),times(k=>k==='wend'))}</p><img src="img/lamp.webp" alt=""></button>
-<button class="w dw" data-a="tab" data-k="doc"><h2>${t.dc}</h2><p>${t.dp}</p><p class="ln2">${t.dn(DB.docs.length)}</p><img src="img/docs.webp" alt=""></button>
+<button class="w dw" data-a="tab" data-k="doc"><h2>${t.dc}</h2><p>${t.dp}</p><p class="ln2">${t.dn(DB.docs.length+DB.books.length)}</p><img src="img/docs.webp" alt=""></button>
 <button class="w menu" data-a="day" data-s="${TODAY}"><h2>${t.menu}</h2>${x.menu?`<ul>${x.menu.map((s,i)=>s?`<li><small>${t.meals[i]}</small>${esc(s)}</li>`:'').join('')}</ul>`:`<p style="margin-top:10px">${t.nomenu}</p>`}<img src="img/bowl.webp" alt=""></button>
 <div class="two"><button class="w med" data-a="day" data-s="${TODAY}"><img src="img/med.webp" alt=""><h2>${t.med}</h2><p>${md?t.medy+' '+md.t:t.medno}</p></button><button class="w alb" data-a="tab" data-k="alb"><img src="img/album.webp" alt=""><h2>${t.album}</h2><p>${t.al(DB.album.length)}</p></button></div>
 <footer class="foot">${block()}<a href="tel:+998884347777">+998 88 434 77 77</a></footer>`},
@@ -57,7 +61,7 @@ const c=p=>p.h>p.w*1.15?'t':n++%3?'':'wd';
 return `<section class="w ah"><h1>${t.album}: ${esc(DB.child.first)}</h1><p>${t.ahp}</p><img src="img/album.webp" alt=""></section><button class="btn" data-a="how">${t.how}</button>
 <div class="seg">${[['all',t.all],['p',t.ph],['v',t.vi]].map(([k,n])=>`<button data-a="flt" data-k="${k}" aria-pressed="${flt===k}">${n}</button>`).join('')}</div>
 ${G.map(q=>`<h2 class="mth">${my(q+'-01')}</h2><div class="gal">${A.filter(p=>p.d.startsWith(q)).map(p=>`<button class="${c(p)}" data-a="pic" data-id="${p.id}" aria-label="${p.v?t.vi:t.ph}, ${dl(p.d)}">${p.th?`<img src="${src(p.th)}" alt="" loading="lazy">`:''}${p.v?`<span class="pl">${I.play}</span>`:''}</button>`).join('')}</div>`).join('')||`<p class="cap">${t.empty}</p>`}`},
-doc(){return `<section class="w dh"><h1>${t.dc}</h1><p>${t.dp}</p><img src="img/docs.webp" alt=""></section><button class="btn" data-a="dadd">${t.dadd}</button>${docList(DB.docs,dname)}<p class="foot" style="padding-top:4px">${t.dwho}</p>`}};
+doc(){return `<section class="w dh"><h1>${t.dc}</h1><p>${t.dp}</p><img src="img/docs.webp" alt=""></section>${books(DB.books)}<button class="btn" data-a="dadd">${t.dadd}</button>${docList(DB.docs,dname)}<p class="foot" style="padding-top:4px">${t.dwho}</p>`}};
 export const docList=(docs,nm)=>Object.keys(t.dk).map(k=>{const A=docs.filter(o=>o.k===k);return `<section class="fold"><h2 class="mth">${t.dk[k]}</h2>${A.map(o=>`<button class="dcr" data-a="doc" data-id="${o.id}">${o.pdf?paper:`<img src="${src(o.src)}" alt="" loading="lazy">`}<span><b>${nm(o)}</b><small>${t.by[o.by]}, ${dl(o.d)}</small></span></button>`).join('')||(k==='contract'?`<div class="dcr none"><span><b>${t.dnone}</b><small>${t.by.kg.replace('Добавил','Добавит').replace('qoʻshdi','qoʻshadi')}</small></span></div>`:`<button class="dcr none" data-a="dadd" data-k="${k}"><i>+</i><span><b>${t.dnone}</b><small>${t.dadd}</small></span></button>`)}</section>`}).join('');
 
 function dayBox(s){const x=day(s)||{wait:1,med:[],xs:[],menu:DB.menu[s]},end=x.b??Math.max(x.a+20,x.a??0),sp=x.b!=null?x.b-x.a:0,late=x.b>1140,lo=Math.min(420,x.a??420),hi=late?1320:1140,pc=v=>Math.min(100,(v-lo)/(hi-lo)*100);
