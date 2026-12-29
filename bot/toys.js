@@ -1,7 +1,7 @@
 // Раздел «Игрушки Монтессори»: родитель читает, воспитатель показывает, руководитель скрывает лишнее.
 // Карточки: toysdata.js (собирается из igrushki/), картинки и видео: toys/, скрытые карточки знает функция Supabase toys
-import {$,I,L,t,_,esc,pl,tg,head,open,toast,buz,run} from './lib.js?v=619face0';
-import {TOYS} from './toysdata.js?v=619face0';
+import {$,I,L,t,_,esc,pl,tg,head,open,toast,buz,run} from './lib.js?v=5aed831a';
+import {TOYS} from './toysdata.js?v=5aed831a';
 const l=a=>a[L==='ru'?0:1],T=id=>TOYS.find(x=>x.id===id);let OFF=new Set(),cur=TOYS[0].id,grp='',play=false;
 const G={stem:['STEM-панели PORDi','PORDi STEM panellari'],form:['Форма и цвет','Shakl va rang'],num:['Счёт и логика','Sanoq va mantiq'],hand:['Ловкие руки','Chaqqon qoʻllar'],mem:['Память и внимание','Xotira va diqqat'],mus:['Музыка','Musiqa'],life:['Слова и мир вокруг','Soʻzlar va atrofimiz']};
 const post=async d=>{let r;try{r=await(await fetch(window.WK_API.replace(/bot$/,'toys'),{method:'POST',body:JSON.stringify({init:tg?.initData||'',...d})})).json()}catch{throw{code:'net'}}if(r.error)throw{code:r.error};OFF=new Set(r.off)};
