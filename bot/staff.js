@@ -1,8 +1,8 @@
 // Экраны сотрудников: воспитатель, медсестра, администрация, руководитель. other: повар, няня, охрана, видят только «Документы»
-import * as TY from './toys.js?v=259afef5';
-import {$,I,NAV,nav7,ME,L,t,TODAY,_,pl,esc,som,dot,dow,mo,addD,addM,dl,my,hm,buz,good,api,run,head,open,close,toast,field,chips,vals,ava,src,setBoy} from './lib.js?v=259afef5';
-import {cubes,dueNow,by10,photo,age,docList,docView,books,bookCard,badFile,medLine,reasons,why,whys} from './parent.js?v=259afef5';
-import * as INV from './inv.js?v=259afef5';
+import * as TY from './toys.js?v=619face0';
+import {$,I,NAV,nav7,ME,L,t,TODAY,_,pl,esc,som,dot,dow,mo,addD,addM,dl,my,hm,buz,good,api,run,head,open,close,toast,field,chips,vals,ava,src,setBoy} from './lib.js?v=619face0';
+import {cubes,dueNow,by10,photo,age,docList,docView,books,bookCard,badFile,medLine,reasons,why,whys} from './parent.js?v=619face0';
+import * as INV from './inv.js?v=619face0';
 let D={},q='',grp=0,wk='',K=null,form=null;
 const role=()=>ME.staff.role,nm=k=>esc(k.last+' '+k.first),gn=id=>{const g=ME.groups.find(x=>x.id===id);return g?g[L]:''},he=(k,m,f)=>k.sex==='m'?m:f;
 export const roleName=r=>({teacher:_('Воспитатель','Tarbiyachi'),nurse:_('Медсестра','Hamshira'),admin:_('Администрация','Maʼmuriyat'),director:_('Руководитель','Rahbar'),other:_('Сотрудник','Xodim')}[r]);
