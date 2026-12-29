@@ -1,7 +1,7 @@
-import {$,tg,mark,glyph,LOGO,ME,L,t,_,esc,api,run,open,close,isOpen,setLang,setMe,setBoy,toast,block,head} from './lib.js?v=f235ed48';
-import * as P from './parent.js?v=f235ed48';
-import * as S from './staff.js?v=f235ed48';
-import * as TY from './toys.js?v=f235ed48';
+import {$,tg,mark,glyph,LOGO,ME,L,t,_,esc,api,run,open,close,isOpen,setLang,setMe,setBoy,toast,block,head} from './lib.js?v=7b7116ab';
+import * as P from './parent.js?v=7b7116ab';
+import * as S from './staff.js?v=7b7116ab';
+import * as TY from './toys.js?v=7b7116ab';
 let mode='',tab='',at=0;                     // mode: staff или id ребёнка
 const V=()=>mode==='staff'?S:P;
 const ui={cur:()=>tab,draw,tab:k=>show(k)};
