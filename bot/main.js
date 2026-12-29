@@ -1,20 +1,24 @@
-import {$,tg,mark,glyph,LOGO,ME,L,t,_,esc,api,run,open,close,isOpen,setLang,setMe,setBoy,toast,block,head} from './lib.js?v=1025a9c5';
-import * as P from './parent.js?v=1025a9c5';
-import * as S from './staff.js?v=1025a9c5';
-import * as TY from './toys.js?v=1025a9c5';
-import * as BB from './book.js?v=1025a9c5';
-let mode='',tab='',at=0;                     // mode: staff или id ребёнка
+import {$,tg,mark,glyph,LOGO,ME,L,t,_,esc,api,run,open,close,isOpen,setLang,setMe,setBoy,toast,block,head} from './lib.js?v=888da461';
+import * as P from './parent.js?v=888da461';
+import * as S from './staff.js?v=888da461';
+import * as TY from './toys.js?v=888da461';
+import * as BB from './book.js?v=888da461';
+import * as PK from './peek.js?v=888da461';
+let mode='',tab='',at=0,back=null;           // mode: staff, id ребёнка или peek (руководитель смотрит как родитель)
 const V=()=>mode==='staff'?S:P;
-const ui={cur:()=>tab,draw,tab:k=>show(k)};
+const ui={cur:()=>tab,draw,tab:k=>show(k),peek:id=>peek(id)};
 const PA=P.acts(ui),SA=S.acts(ui);
 function draw(top){if(!mode)return;const v=V(),n=v.nav(),who=[...(ME.staff?[['staff',S.roleName(ME.staff.role)]]:[]),...ME.kids.map(k=>[k.id,esc(k.first)])];
-  $('scr').innerHTML=(who.length>1?`<div class="ch scrollx who1">${who.map(([k,l])=>`<button data-a="as" data-k="${k}" aria-pressed="${String(k)===String(mode)}">${l}</button>`).join('')}</div>`:'')+v.W[tab]();if(top)$('scr').scrollTop=0;$('scr').classList.toggle('still',!top);
+  $('peek').hidden=mode!=='peek';if(mode==='peek')$('peek').innerHTML=PK.bar(P.DB);$('scr').innerHTML=(who.length>1&&mode!=='peek'?`<div class="ch scrollx who1">${who.map(([k,l])=>`<button data-a="as" data-k="${k}" aria-pressed="${String(k)===String(mode)}">${l}</button>`).join('')}</div>`:'')+v.W[tab]();if(top)$('scr').scrollTop=0;$('scr').classList.toggle('still',!top);
   $('sub').textContent=mode==='staff'?S.roleName(ME.staff.role):'Kindergarten';
   $('nav').hidden=n.length<2;$('nav').style.gridTemplateColumns=`repeat(${n.length||1},minmax(0,1fr))`;
   $('nav').innerHTML=n.map(([k,l,i])=>`<button data-a="tab" data-k="${k}" ${k===(/^toys?$/.test(tab)?n.some(x=>x[0]==='toys')?'toys':n[0][0]:/^(book|page)$/.test(tab)?n.some(x=>x[0]==='books')?'books':n[0][0]:tab)?'aria-current="page"':''}><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.300" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${i}</svg>${l}</button>`).join('')}
 async function show(k){close();TY.reset();BB.reset();$('toast').classList.remove('o');return run(async()=>{if(mode==='staff')await S.load(k);tab=k;at=Date.now();draw(1);return true})}
 async function as(m){return run(async()=>{const k=m==='staff'?S.home():'kid';if(m==='staff')await S.load(k);else await P.load(+m);mode=String(m);tab=k;at=Date.now();draw(1);return true})}
-function gate(kind){mode='';setBoy(false);$('nav').hidden=true;const x={
+// Просмотр глазами родителя: те же экраны, менять ничего нельзя. Выход возвращает на экран, откуда вошли
+async function peek(id){return run(async()=>{const from=mode==='staff'?tab:back;P.setPeek(true);try{await P.load(id==='demo'?id:+id)}catch(e){P.setPeek(false);throw e}back=from;close();TY.reset();BB.reset();mode='peek';tab='kid';at=Date.now();draw(1);return true})}
+async function unpeek(){return run(async()=>{const k=back||S.home();await S.load(k);P.setPeek(false);close();TY.reset();BB.reset();mode='staff';tab=k;at=Date.now();draw(1);return true})}
+function gate(kind){mode='';P.setPeek(false);$('peek').hidden=true;setBoy(false);$('nav').hidden=true;const x={
   phone:[_('Здравствуйте!','Assalomu alaykum!'),_('Отправьте свой номер телефона. Мы сверим его с договором и откроем ваш кабинет.','Telefon raqamingizni yuboring. Uni shartnoma bilan solishtirib, kabinetingizni ochamiz.'),`<button class="btn or" data-a="share">${_('Отправить мой номер','Raqamimni yuborish')}</button>`],
   none:[_('Номера нет в списке','Raqam roʻyxatda yoʻq'),_(`Номер ${esc(ME?.phone||'')} не найден. Позвоните в садик, и мы его добавим.`,`${esc(ME?.phone||'')} raqami topilmadi. Bogʻchaga qoʻngʻiroq qiling, uni qoʻshamiz.`),`<a class="btn or" href="tel:+998884347777">+998 88 434 77 77</a><button class="more" data-a="start">${_('Проверить ещё раз','Yana tekshirish')}</button>`],
   bot:[_('Откройте через бота','Bot orqali oching'),_('Кабинет работает внутри Telegram: так мы знаем, что это вы.','Kabinet Telegram ichida ishlaydi: shunda bu siz ekaningizni bilamiz.'),''],
@@ -29,8 +33,8 @@ async function start(){
 // Номер приходит боту отдельным сообщением, поэтому ждём несколько секунд
 async function share(){if(!tg?.requestContact)return toast(_('Обновите Telegram или отправьте номер в чате с ботом.','Telegramni yangilang yoki raqamni bot chatida yuboring.'));
   tg.requestContact(async ok=>{if(!ok)return;for(let i=0;i<8;i++){await new Promise(r=>setTimeout(r,900));try{const m=await api('me');if(m.linked)return start()}catch{}}toast(_('Номер ещё не пришёл. Попробуйте ещё раз.','Raqam hali kelmadi. Qayta urinib koʻring.'))})}
-const common={tab:d=>show(d.k),close,as:d=>as(d.k),share,start:()=>run(start)};
-$('app').addEventListener('click',e=>{const l=e.target.closest('[data-l]');if(l){TY.reset();BB.reset();setLang(l.dataset.l);if(ME?.linked)api('lang',{lang:L}).catch(()=>0);close();mode?draw():gate(gate.k);return}
+const common={tab:d=>show(d.k),close,as:d=>as(d.k),peek:d=>peek(d.id),unpeek,share,start:()=>run(start)};
+$('app').addEventListener('click',e=>{const l=e.target.closest('[data-l]');if(l){TY.reset();BB.reset();setLang(l.dataset.l);if(ME?.linked)api('lang',{lang:L}).catch(()=>0);close();mode==='peek'?run(async()=>{await P.load();draw()}):mode?draw():gate(gate.k);return}
   if(e.target.id==='veil')return close();const b=e.target.closest('[data-a]');if(!b)return;const f=common[b.dataset.a]||(mode==='staff'?SA:PA)[b.dataset.a]||PA[b.dataset.a];f?.(b.dataset)});
 $('app').addEventListener('change',e=>{const f=e.target.files?.[0];if(!f)return;e.target.id==='docfile'?PA.file(f):S.file(e.target.id,f);e.target.value=''});
 $('app').addEventListener('input',e=>S.typing(e.target));

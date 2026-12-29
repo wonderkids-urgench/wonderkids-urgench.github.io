@@ -19,6 +19,7 @@ h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--serif);font-weight:600;line-heigh
 @keyframes up{from{opacity:0;transform:translateY(14px)}}
 .w{position:relative;border-radius:30px;padding:18px;overflow:hidden;display:block;width:100%;transition:transform .16s}button.w:active{transform:scale(.98)}
 .w h2{font-size:21px}
+.peek{flex:none;margin:0 14px 8px;padding:9px 9px 9px 16px;border-radius:22px;background:var(--ye);display:flex;align-items:center;gap:12px}.peek p{flex:1;line-height:1.2}.peek small{display:block;font-size:13.5px}.peek b{font-weight:600}.peek button{flex:none;min-height:44px;padding:0 18px;border-radius:18px;background:var(--g);color:var(--cream);font-weight:600}
 /* анкета */
 .kid{background:var(--g);color:var(--cream);padding:14px}
 .kid .bgw{position:absolute;right:-34px;top:-26px;width:236px;opacity:.07}

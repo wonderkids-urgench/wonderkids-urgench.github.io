@@ -1,10 +1,11 @@
 // Кабинет родителя
-import * as TY from './toys.js?v=1025a9c5';
-import * as BB from './book.js?v=1025a9c5';
-import {$,tg,T,LOGO,I,glyph,NAV,paper,L,t,TODAY,_,pl,esc,som,dot,dow,mo,addD,addM,dimS,dl,my,hm,buz,good,src,api,run,head,open,close,toast,block,field,vals,setBoy} from './lib.js?v=1025a9c5';
-export let DB=null;let kidId=0,mi='',flt='all';
+import * as TY from './toys.js?v=888da461';
+import * as BB from './book.js?v=888da461';
+import * as PK from './peek.js?v=888da461';
+import {$,tg,T,LOGO,I,glyph,NAV,paper,L,t,TODAY,_,pl,esc,som,dot,dow,mo,addD,addM,dimS,dl,my,hm,buz,good,src,api,run,head,open,close,toast,block,field,vals,setBoy} from './lib.js?v=888da461';
+export let DB=null;let peek=false;export const setPeek=v=>{peek=v};let kidId=0,mi='',flt='all';
 export const nav=()=>[['kid',t.nav[0],NAV[0]],['cal',t.nav[1],NAV[1]],['srv',t.nav4,NAV[2]],['alb',t.nav[2],NAV[3]],['doc',t.dc,NAV[4]]];
-export async function load(id=kidId){const d=await api('parent',{kid:id});kidId=id;DB=d;DB.open=new Set(d.open);DB.V=Object.fromEntries(d.visits.map(v=>[v.day,v]));setBoy(d.child.sex==='m');mi=mi||TODAY.slice(0,8)+'01'}
+export async function load(id=kidId){const d=peek?await PK.load(id):await api('parent',{kid:id});kidId=id;DB=d;DB.open=new Set(d.open);DB.V=Object.fromEntries(d.visits.map(v=>[v.day,v]));setBoy(d.child.sex==='m');mi=mi||TODAY.slice(0,8)+'01'}
 const RS={temp:['Температура','Isitma'],bump:['Ушиб или ссадина','Lat yoki shilinish'],belly:['Болит живот','Qorni ogʻridi'],throat:['Горло, кашель, насморк','Tomoq, yoʻtal, tumov'],allergy:['Аллергия','Allergiya'],check:['Плановый осмотр','Rejali koʻrik']};
 export const reason=r=>RS[r]?_(...RS[r]):esc(r),reasons=()=>Object.keys(RS).map(k=>[k,_(...RS[k])]);
 export const medLine=m=>[reason(m.reason)+(m.temp?(m.reason==='temp'?' ':_(', температура ',', harorat '))+String(m.temp).replace('.',','):''),esc(m.done)].filter(Boolean).join('. ');
@@ -91,7 +92,7 @@ const r=$('rail'),cap=()=>{$('vt').textContent=dl(shown[cur].d)+' '+shown[cur].d
 r.onscroll=()=>{const i=Math.round(r.scrollLeft/r.clientWidth);if(i!==cur&&shown[i]){r.children[cur].querySelector('video')?.pause();cur=i;cap()}}}
 export const go=n=>{const r=$('rail');r.children[Math.max(0,Math.min(shown.length-1,cur+n))].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})};
 
-export const acts=(ui)=>{const again=async()=>{await load();ui.draw()},act=(a,d,then)=>run(async()=>{const r=await api(a,d);await again();then?.(r)});
+export const acts=(ui)=>{const again=async()=>{await load();ui.draw()},act=(a,d,then)=>peek?(close(),toast(_('Это просмотр. У родителя эта кнопка работает.','Bu koʻrish rejimi. Ota-onada bu tugma ishlaydi.'))):run(async()=>{const r=await api(a,d);await again();then?.(r)});
 return{...TY.acts(ui),...BB.acts(ui),cal:()=>{mi=TODAY.slice(0,8)+'01';ui.tab('cal')},hist,day:d=>dayBox(d.s),mon:d=>{mi=addM(mi,+d.n);ui.draw();buz()},flt:d=>{flt=d.k;ui.draw()},
 srv:d=>{const q=DB.services.find(x=>x.id===+d.id);pick={q,v:0,s:dates(q)[0]};srvDraw(1)},pv:d=>{pick.v=+d.n;srvDraw();buz()},ps:d=>{pick.s=d.s;srvDraw();buz()},
 order:()=>{const{q,v,s}=pick;act('order',{kid:kidId,option:q.v[v].id,day:s},r=>{good();$('sheet').innerHTML=head(t.okh,`${esc(q[L])}, ${q.kind===3?my(s).toLowerCase():dl(s)}`)+`<div class="box sv ${cls(q)}"><img src="${img(q)}" alt=""></div><p style="margin:14px 2px">${t.okp}</p><button class="btn" data-a="close">${t.fine}</button><button class="more" style="margin:4px 0 0" data-a="cancel" data-id="${r.id}">${t.cancel}</button>`})},
