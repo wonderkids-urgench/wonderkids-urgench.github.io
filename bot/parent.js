@@ -1,5 +1,6 @@
 // Кабинет родителя
-import {$,tg,T,LOGO,I,glyph,NAV,paper,L,t,TODAY,_,pl,esc,som,dot,dow,mo,addD,addM,dimS,dl,my,hm,buz,good,src,api,run,head,open,close,toast,block,field,vals,setBoy} from './lib.js?v=c459f594';
+import * as TY from './toys.js?v=926f9a61';
+import {$,tg,T,LOGO,I,glyph,NAV,paper,L,t,TODAY,_,pl,esc,som,dot,dow,mo,addD,addM,dimS,dl,my,hm,buz,good,src,api,run,head,open,close,toast,block,field,vals,setBoy} from './lib.js?v=926f9a61';
 export let DB=null;let kidId=0,mi='',flt='all';
 export const nav=()=>[['kid',t.nav[0],NAV[0]],['cal',t.nav[1],NAV[1]],['srv',t.nav4,NAV[2]],['alb',t.nav[2],NAV[3]],['doc',t.dc,NAV[4]]];
 export async function load(id=kidId){const d=await api('parent',{kid:id});kidId=id;DB=d;DB.open=new Set(d.open);DB.V=Object.fromEntries(d.visits.map(v=>[v.day,v]));setBoy(d.child.sex==='m');mi=mi||TODAY.slice(0,8)+'01'}
@@ -33,7 +34,7 @@ const pr=q=>{const m=Math.min(...q.v.map(v=>v.price));return `${q.v.length>1&&t.
 const wdn=s=>s===TODAY?t.today:t.wd[dow(s)]+(mo(s)===mo(TODAY)?'':', '+t.ms[mo(s)]);
 const cls=q=>'c-'+(q.code||'n'+q.id%3),img=q=>`img/${q.img}.webp`;
 
-export const W={
+export const W={toys:()=>TY.list('par'),toy:()=>TY.one('par'),
 kid(){const c=DB.child,k=DB.contract,p=paid(),m=TODAY.slice(0,8)+'01',[a,b]=stat(m),x=day(TODAY),mon=addD(TODAY,-dow(TODAY)),due=k?dueNow(k,p):0,md=x.med.at(-1);
 return `<section class="w kid"><svg class="bgw" viewBox="262 34 776 722" aria-hidden="true"><path fill="#fff" d="${LOGO.w}"/></svg>
 <div class="r">${photo(c)}<div><h1>${[c.last,c.first,c.middle].filter(Boolean).map(s=>`<span>${esc(s)}</span>`).join('')}</h1><div class="d"><span class="num">${dot(c.born)} · ${t.y(age(c.born))}</span><span>${_('Группа: ','Guruh: ')+c.group[L]}</span></div></div></div>
@@ -43,6 +44,7 @@ ${cubes(k,DB.payments)}${due?`<div class="due"><span>${dueNow(k,p,1)?_('К оп�
 <button class="w att" data-a="cal"><h2>${t.att}</h2><div class="t num">${x.a!=null?hm(x.b??x.a):'–'}</div><p>${x.a!=null?`${x.b!=null?t.went:t.came} ${t.today}`:x.off?t.nob:t.nomark}</p><div class="week">${[0,1,2,3,4].map(i=>{const q=day(addD(mon,i));return `<i class="${q&&!q.wait?q.off?'off':'on':''}">${t.wd[i]}</i>`}).join('')}</div><p style="margin-top:12px">${b?t.inm(L==='ru'?t.mp[mo(m)]:t.mon[mo(m)],a,b):''}</p><img src="img/clock.webp" alt=""></button>
 <button class="w ext" data-a="tab" data-k="srv"><h2>${t.sv}</h2><div class="t num">${som(price('paid'))}<small> ${t.cur}</small></div><p>${t.xp}</p><p class="ln2">${t.home(times(k=>k==='late'),times(k=>k==='wend'))}</p><img src="img/lamp.webp" alt=""></button>
 <button class="w dw" data-a="tab" data-k="doc"><h2>${t.dc}</h2><p>${t.dp}</p><p class="ln2">${t.dn(DB.docs.length+DB.books.length)}</p><img src="img/docs.webp" alt=""></button>
+${TY.widget('par')}
 <button class="w menu" data-a="day" data-s="${TODAY}"><h2>${t.menu}</h2>${x.menu?`<ul>${x.menu.map((s,i)=>s?`<li><small>${t.meals[i]}</small>${esc(s)}</li>`:'').join('')}</ul>`:`<p style="margin-top:10px">${t.nomenu}</p>`}<img src="img/bowl.webp" alt=""></button>
 <div class="two"><button class="w med" data-a="day" data-s="${TODAY}"><img src="img/med.webp" alt=""><h2>${t.med}</h2><p>${md?t.medy+' '+md.t:t.medno}</p></button><button class="w alb" data-a="tab" data-k="alb"><img src="img/album.webp" alt=""><h2>${t.album}</h2><p>${t.al(DB.album.length)}</p></button></div>
 <footer class="foot">${block()}<a href="tel:+998884347777">+998 88 434 77 77</a></footer>`},
@@ -88,7 +90,7 @@ r.onscroll=()=>{const i=Math.round(r.scrollLeft/r.clientWidth);if(i!==cur&&shown
 export const go=n=>{const r=$('rail');r.children[Math.max(0,Math.min(shown.length-1,cur+n))].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})};
 
 export const acts=(ui)=>{const again=async()=>{await load();ui.draw()},act=(a,d,then)=>run(async()=>{const r=await api(a,d);await again();then?.(r)});
-return{cal:()=>{mi=TODAY.slice(0,8)+'01';ui.tab('cal')},hist,day:d=>dayBox(d.s),mon:d=>{mi=addM(mi,+d.n);ui.draw();buz()},flt:d=>{flt=d.k;ui.draw()},
+return{...TY.acts(ui),cal:()=>{mi=TODAY.slice(0,8)+'01';ui.tab('cal')},hist,day:d=>dayBox(d.s),mon:d=>{mi=addM(mi,+d.n);ui.draw();buz()},flt:d=>{flt=d.k;ui.draw()},
 srv:d=>{const q=DB.services.find(x=>x.id===+d.id);pick={q,v:0,s:dates(q)[0]};srvDraw(1)},pv:d=>{pick.v=+d.n;srvDraw();buz()},ps:d=>{pick.s=d.s;srvDraw();buz()},
 order:()=>{const{q,v,s}=pick;act('order',{kid:kidId,option:q.v[v].id,day:s},r=>{good();$('sheet').innerHTML=head(t.okh,`${esc(q[L])}, ${q.kind===3?my(s).toLowerCase():dl(s)}`)+`<div class="box sv ${cls(q)}"><img src="${img(q)}" alt=""></div><p style="margin:14px 2px">${t.okp}</p><button class="btn" data-a="close">${t.fine}</button><button class="more" style="margin:4px 0 0" data-a="cancel" data-id="${r.id}">${t.cancel}</button>`})},
 cancel:d=>act('cancel',{id:+d.id},()=>{close();toast(t.canc)}),

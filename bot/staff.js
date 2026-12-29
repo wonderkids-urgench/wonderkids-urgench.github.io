@@ -1,7 +1,8 @@
 // Экраны сотрудников: воспитатель, медсестра, администрация, руководитель. other: повар, няня, охрана, видят только «Документы»
-import {$,I,NAV,nav7,ME,L,t,TODAY,_,pl,esc,som,dot,dow,mo,addD,addM,dl,my,hm,buz,good,api,run,head,open,close,toast,field,chips,vals,ava,src,setBoy} from './lib.js?v=c459f594';
-import {cubes,dueNow,by10,photo,age,docList,docView,books,bookCard,badFile,medLine,reasons,why,whys} from './parent.js?v=c459f594';
-import * as INV from './inv.js?v=c459f594';
+import * as TY from './toys.js?v=926f9a61';
+import {$,I,NAV,nav7,ME,L,t,TODAY,_,pl,esc,som,dot,dow,mo,addD,addM,dl,my,hm,buz,good,api,run,head,open,close,toast,field,chips,vals,ava,src,setBoy} from './lib.js?v=926f9a61';
+import {cubes,dueNow,by10,photo,age,docList,docView,books,bookCard,badFile,medLine,reasons,why,whys} from './parent.js?v=926f9a61';
+import * as INV from './inv.js?v=926f9a61';
 let D={},q='',grp=0,wk='',K=null,form=null;
 const role=()=>ME.staff.role,nm=k=>esc(k.last+' '+k.first),gn=id=>{const g=ME.groups.find(x=>x.id===id);return g?g[L]:''},he=(k,m,f)=>k.sex==='m'?m:f;
 export const roleName=r=>({teacher:_('Воспитатель','Tarbiyachi'),nurse:_('Медсестра','Hamshira'),admin:_('Администрация','Maʼmuriyat'),director:_('Руководитель','Rahbar'),other:_('Сотрудник','Xodim')}[r]);
@@ -9,12 +10,13 @@ export const roleName=r=>({teacher:_('Воспитатель','Tarbiyachi'),nurs
 const JB={dir:['Директор','Direktor'],zam:['Заместитель директора, методист','Direktor oʻrinbosari, metodist'],adm:['Администратор','Administrator'],buh:['Бухгалтер','Buxgalter'],vos:['Воспитатель','Tarbiyachi'],pod:['Воспитатель подготовительной группы (6–7 лет)','Tayyorlov guruhi tarbiyachisi (6–7 yosh)'],pom:['Помощник воспитателя','Tarbiyachi yordamchisi'],psi:['Психолог','Psixolog'],yaz:['Преподаватель языков','Til oʻqituvchisi'],log:['Учитель-логопед','Oʻqituvchi-logoped'],def:['Учитель-дефектолог','Oʻqituvchi-defektolog'],muz:['Музыкальный руководитель','Musiqa rahbari'],fiz:['Инструктор по физической культуре','Jismoniy tarbiya yoʻriqchisi'],pla:['Инструктор по плаванию','Suzishni oʻrgatish boʻyicha yoʻriqchi'],med:['Медицинская сестра','Hamshira'],shf:['Шеф-повар','Bosh oshpaz'],pov:['Повар','Oshpaz'],kuh:['Кухонный работник','Oshxona ishchisi'],zav:['Заведующий хозяйством','Xoʻjalik mudiri'],pra:['Прачка','Kir yuvuvchi'],ubo:['Уборщица служебных помещений','Xizmat xonalari farroshi'],dvo:['Дворник, садовник','Hovli supuruvchi, bogʻbon'],ohr:['Охранник, сторож','Qorovul'],rab:['Рабочий по обслуживанию здания','Binoga xizmat koʻrsatish ishchisi']},job=j=>JB[j]?_(...JB[j]):'',jr=j=>({vos:'teacher',pod:'teacher',med:'nurse',adm:'admin',dir:'',zam:'',buh:''})[j]??'other';
 const who=s=>[job(s.job),s.job&&jr(s.job)===s.role?'':roleName(s.role),s.group_id?gn(s.group_id):''].filter(Boolean).join(', ');
 const kidsN=n=>_(n+' '+pl(n,'ребёнок','ребёнка','детей'),n+' nafar bola'),tel=p=>`<a class="tel num" href="tel:${esc(p)}">${esc(p.replace(/^(\+998)(\d\d)(\d{3})(\d\d)(\d\d)$/,'$1 $2 $3 $4 $5'))}</a>`;
+const TOYI='<rect x="3.500" y="14" width="10" height="10" rx="2.500"/><rect x="14.500" y="14" width="10" height="10" rx="2.500"/><path d="M14 3l6 9H8z"/>';
 const heart='<path d="M14 24.500S3.500 18.500 3.500 11a5.700 5.700 0 0110.500-3 5.700 5.700 0 0110.500 3c0 7.500-10.500 13.500-10.500 13.500z"/>',bk=()=>['books',t.dc,NAV[4]];
-export const nav=()=>({teacher:[['group',_('Группа','Guruh'),nav7[1]],bk()],nurse:[['nurse',t.med,heart],bk()],admin:[['kids',_('Дети','Bolalar'),nav7[1]],['ords',_('Заявки','Arizalar'),nav7[2]],['menu',_('Меню','Menyu'),nav7[5]],bk()],other:[bk()],
+export const nav=()=>({teacher:[['group',_('Группа','Guruh'),nav7[1]],['toys',_('Игрушки','Oʻyinchoq'),TOYI],bk()],nurse:[['nurse',t.med,heart],bk()],admin:[['kids',_('Дети','Bolalar'),nav7[1]],['ords',_('Заявки','Arizalar'),nav7[2]],['menu',_('Меню','Menyu'),nav7[5]],bk()],other:[bk()],
 director:[['boss',_('Сегодня','Bugun'),nav7[0]],['kids',_('Дети','Bolalar'),nav7[1]],['ords',_('Заявки','Arizalar'),nav7[2]],['svcs',_('Услуги','Xizmatlar'),nav7[3]],['staff',_('Доступы','Ruxsatlar'),nav7[4]]]}[role()]);
 export const home=()=>({teacher:'group',nurse:'nurse',admin:'kids',director:'boss',other:'books'}[role()]);
 const mon=s=>addD(s,-dow(s));
-export async function load(tab){setBoy(false);if(tab==='inv')return INV.load();if(tab==='menu'){wk=wk||mon(dow(TODAY)>4?addD(TODAY,7):TODAY);D.menu=(await api('menu',{from:wk})).menu;return}D[tab]=await api({ords:'orders'}[tab]||tab)}
+export async function load(tab){setBoy(false);if(tab==='inv')return INV.load();if(tab==='toys'||tab==='toy')return;if(tab==='menu'){wk=wk||mon(dow(TODAY)>4?addD(TODAY,7):TODAY);D.menu=(await api('menu',{from:wk})).menu;return}D[tab]=await api({ords:'orders'}[tab]||tab)}
 
 const hit=k=>{const s=q.trim().toLowerCase();return !s||(k.last+' '+k.first+' '+k.last+' '+(k.no||'')).toLowerCase().includes(s)};
 const search=ph=>`<label class="find"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="8.500" cy="8.500" r="5.500"/><path d="M13 13l4.500 4.500"/></svg><input id="q" type="search" value="${esc(q)}" placeholder="${ph}" aria-label="${ph}"></label>`;
@@ -29,7 +31,8 @@ const jobDocs=({all,jobs})=>all?bookCard('jobs',all,_('Должностные и
 const inn=()=>{const A=D.group.kids;return[A.filter(k=>k.a!=null).length,A.length,A.filter(k=>k.a!=null&&k.b==null).length]};
 const sw=(on,a,id,l)=>`<button class="sw" role="switch" aria-checked="${on}" aria-label="${l}" data-a="${a}" data-id="${id}"><i></i></button>`;
 
-export const W={inv:INV.W,
+const tw=()=>role()==='director'?'dir':'vos';
+export const W={inv:INV.W,toys:()=>TY.list(tw()),toy:()=>TY.one(tw()),
 group(){const[a,n,h]=inn();return `<section class="w hero" style="background:var(--ye)"><h1>${_('Группа: ','Guruh: ')+D.group.group[L]}</h1><div class="t num">${a} <small>${t.of} ${n}</small></div><p>${_(`Пришли. Сейчас в\u00a0садике\u00a0${h}.`,`Keldi. Hozir bogʻchada ${h} nafar.`)}</p><img src="img/kids.webp" alt=""></section>
 <p class="cap mid">${dl(TODAY)}, ${t.wl[dow(TODAY)]}. ${_('Время ставится само.','Vaqt oʻzi qoʻyiladi.')}</p><ul class="rows card" id="list">${groupList()}</ul>`},
 nurse(){const M=D.nurse.med;return `<section class="w hero" style="background:var(--sage)"><h1>${t.med}</h1><div class="t num">${M.length}</div><p>${_(pl(M.length,'визит','визита','визитов')+' сегодня. Родитель сразу получает сообщение.','ta tashrif bugun. Ota-onaga darhol xabar boradi.')}</p><img src="img/med.webp" alt=""></section>
@@ -52,6 +55,7 @@ ${B.groups.length?`<section class="w pay gr">${B.groups.map(g=>`<div><span>${g[L
 <button class="w hero" style="background:var(--bu);color:#FFF4E6" data-a="debts"><h2>${_('Должники','Qarzdorlar')}</h2><div class="t num">${B.debts.length}</div><p>${B.debts.length?`${_('Всего','Jami')} <span class="num">${som(deb)} ${t.cur}</span>`:_('Просроченных оплат нет','Muddati oʻtgan toʻlov yoʻq')}</p><img src="img/docs.webp" alt=""></button>
 <div class="two"><button class="w med" data-a="meds"><img src="img/med.webp" alt=""><h2>${t.med}</h2><p>${_(`${B.med} ${pl(B.med,'визит','визита','визитов')} сегодня`,`Bugun ${B.med} ta tashrif`)}</p></button><button class="w alb" data-a="tab" data-k="ords"><img src="img/lamp.webp" alt=""><h2>${_('Заявки','Arizalar')}</h2><p>${_(`${B.wait} ${pl(B.wait,'ждёт','ждут','ждут')} ответа`,`${B.wait} tasi javob kutmoqda`)}</p></button></div>
 <button class="w hero" style="background:var(--sage)" data-a="invGo"><h2>${_('Инвентарь','Inventar')}</h2><p style="margin-top:10px">${INV.hint()}</p><img src="img/shelf.webp" alt=""></button>
+${TY.widget('dir')}
 <button class="w dw" data-a="tab" data-k="books"><h2>${t.dc}</h2><p>${_('Программа, путеводитель и должностные инструкции','Dastur, qoʻllanma va lavozim yoʻriqnomalari')}</p><img class="cov" src="img/book-program-${L}.webp" alt=""></button>
 <button class="btn soft" data-a="tab" data-k="menu">${_('Меню на неделю','Haftalik menyu')}</button>`},
 svcs(){const S=D.svcs.services;return `<section class="w hero" style="background:var(--gd);color:var(--cream)"><h1>${t.sv}</h1><div class="t num">${S.filter(x=>x.active).length} <small>${t.of} ${S.length}</small></div><p>${_('Включены. Родители видят только их.','Yoqilgan. Ota-onalar faqat shularni koʻradi.')}</p><img src="img/ball.webp" alt=""></section>
@@ -92,7 +96,7 @@ export const file=(id,f)=>{if(id==='invphoto')return INV.file(f);if(id==='kidpho
 export const acts=ui=>{const again=async()=>{await load(ui.cur());ui.draw()},act=(a,d,then)=>run(async()=>{const r=await api(a,d);then?await then(r):0;await again();return true});
 // Отметка видна сразу, сервер подтверждает следом; при ошибке список перечитывается
 const mark=(id,what,x={})=>{const k=D.group.kids.find(z=>z.id===id);run(async()=>{try{await api('mark',{kid:id,what,...x})}catch(e){await again();throw e}await again();if(what==='came'||what==='went'){good();toast(`${k.first}: ${_(what==='came'?he(k,'пришёл','пришла'):he(k,'ушёл','ушла'),what==='came'?'keldi':'ketdi')}`,()=>mark(id,'un'+what))}})};
-return{...INV.acts(ui),mark:d=>mark(+d.id,d.k),
+return{...INV.acts(ui),...TY.acts(ui),mark:d=>mark(+d.id,d.k),
 kidDay:d=>{const k=D.group.kids.find(z=>z.id===+d.id);open($('sheet'),head(nm(k),k.a!=null?`${t.came} ${hm(k.a)}${k.b!=null?`, ${t.went.toLowerCase()} ${hm(k.b)}`:''}`:k.why?why(k.why):'')+(k.a==null?`<h3 class="lb" style="margin-top:0">${_('Сегодня не будет','Bugun kelmaydi')}</h3><div class="opt">${whys().map(([c,l])=>`<button data-a="absent" data-id="${k.id}" data-k="${c}" aria-pressed="${k.why===c}"><span>${l}</span></button>`).join('')}</div>${k.why?`<button class="more" data-a="undo" data-id="${k.id}" data-k="uncame">${_('Убрать отметку','Belgini olib tashlash')}</button>`:''}`:`<button class="btn soft" data-a="undo" data-id="${k.id}" data-k="${k.b!=null?'unwent':'uncame'}">${k.b!=null?_('Отменить уход','Ketganini bekor qilish'):_('Отменить приход','Kelganini bekor qilish')}</button>`))},
 absent:d=>{close();mark(+d.id,'absent',{why:d.k})},undo:d=>{close();mark(+d.id,d.k)},
 medForm:d=>medForm(+d.id),medAdd:()=>{const v=vals();if(!v.reason||(v.reason==='oth'&&!v.other))return toast(_('Выберите, что случилось.','Nima boʻlganini tanlang.'));act('medAdd',{kid:form,reason:v.reason==='oth'?v.other:v.reason,temp:v.temp,done:v.done},r=>{close();q='';good();toast(r.sent?_('Записано, родитель получил сообщение.','Yozildi, ota-onaga xabar bordi.'):_('Записано. Сообщение не дошло, позвоните родителю.','Yozildi. Xabar bormadi, ota-onaga qoʻngʻiroq qiling.'))})},

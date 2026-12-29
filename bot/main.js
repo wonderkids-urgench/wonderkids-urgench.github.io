@@ -1,6 +1,7 @@
-import {$,tg,mark,glyph,LOGO,ME,L,t,_,esc,api,run,open,close,isOpen,setLang,setMe,setBoy,toast,block,head} from './lib.js?v=c459f594';
-import * as P from './parent.js?v=c459f594';
-import * as S from './staff.js?v=c459f594';
+import {$,tg,mark,glyph,LOGO,ME,L,t,_,esc,api,run,open,close,isOpen,setLang,setMe,setBoy,toast,block,head} from './lib.js?v=926f9a61';
+import * as P from './parent.js?v=926f9a61';
+import * as S from './staff.js?v=926f9a61';
+import * as TY from './toys.js?v=926f9a61';
 let mode='',tab='',at=0;                     // mode: staff или id ребёнка
 const V=()=>mode==='staff'?S:P;
 const ui={cur:()=>tab,draw,tab:k=>show(k)};
@@ -9,8 +10,8 @@ function draw(top){if(!mode)return;const v=V(),n=v.nav(),who=[...(ME.staff?[['st
   $('scr').innerHTML=(who.length>1?`<div class="ch scrollx who1">${who.map(([k,l])=>`<button data-a="as" data-k="${k}" aria-pressed="${String(k)===String(mode)}">${l}</button>`).join('')}</div>`:'')+v.W[tab]();if(top)$('scr').scrollTop=0;$('scr').classList.toggle('still',!top);
   $('sub').textContent=mode==='staff'?S.roleName(ME.staff.role):'Kindergarten';
   $('nav').hidden=n.length<2;$('nav').style.gridTemplateColumns=`repeat(${n.length||1},minmax(0,1fr))`;
-  $('nav').innerHTML=n.map(([k,l,i])=>`<button data-a="tab" data-k="${k}" ${k===tab?'aria-current="page"':''}><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.300" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${i}</svg>${l}</button>`).join('')}
-async function show(k){close();$('toast').classList.remove('o');return run(async()=>{if(mode==='staff')await S.load(k);tab=k;at=Date.now();draw(1);return true})}
+  $('nav').innerHTML=n.map(([k,l,i])=>`<button data-a="tab" data-k="${k}" ${k===(/^toys?$/.test(tab)?n.some(x=>x[0]==='toys')?'toys':n[0][0]:tab)?'aria-current="page"':''}><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.300" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${i}</svg>${l}</button>`).join('')}
+async function show(k){close();TY.reset();$('toast').classList.remove('o');return run(async()=>{if(mode==='staff')await S.load(k);tab=k;at=Date.now();draw(1);return true})}
 async function as(m){return run(async()=>{const k=m==='staff'?S.home():'kid';if(m==='staff')await S.load(k);else await P.load(+m);mode=String(m);tab=k;at=Date.now();draw(1);return true})}
 function gate(kind){mode='';setBoy(false);$('nav').hidden=true;const x={
   phone:[_('Здравствуйте!','Assalomu alaykum!'),_('Отправьте свой номер телефона. Мы сверим его с договором и откроем ваш кабинет.','Telefon raqamingizni yuboring. Uni shartnoma bilan solishtirib, kabinetingizni ochamiz.'),`<button class="btn or" data-a="share">${_('Отправить мой номер','Raqamimni yuborish')}</button>`],
@@ -20,21 +21,21 @@ function gate(kind){mode='';setBoy(false);$('nav').hidden=true;const x={
   $('scr').innerHTML=`<section class="w gate"><img src="img/${kind==='phone'?'key':'w'}.webp" alt=""><h1>${x[0]}</h1><p>${x[1]}</p>${x[2]}</section><footer class="foot">${block()}${kind==='none'?'':'<a href="tel:+998884347777">+998 88 434 77 77</a>'}</footer>`}
 async function start(){
   if(!tg?.initData){gate('bot');return false}
-  let m;try{m=await api('me')}catch(e){gate(e.code==='auth'?'bot':'net');return false}
+  const off=Promise.race([TY.load(),new Promise(r=>setTimeout(r,3000))]);let m;try{m=await api('me')}catch(e){gate(e.code==='auth'?'bot':'net');return false}
   setMe(m);if(m.lang&&m.lang!==L)setLang(m.lang);
   if(!m.linked){gate('phone');return false}if(!m.staff&&!m.kids.length){gate('none');return false}
-  return as(m.staff?'staff':m.kids[0].id)}
+  await off;return as(m.staff?'staff':m.kids[0].id)}
 // Номер приходит боту отдельным сообщением, поэтому ждём несколько секунд
 async function share(){if(!tg?.requestContact)return toast(_('Обновите Telegram или отправьте номер в чате с ботом.','Telegramni yangilang yoki raqamni bot chatida yuboring.'));
   tg.requestContact(async ok=>{if(!ok)return;for(let i=0;i<8;i++){await new Promise(r=>setTimeout(r,900));try{const m=await api('me');if(m.linked)return start()}catch{}}toast(_('Номер ещё не пришёл. Попробуйте ещё раз.','Raqam hali kelmadi. Qayta urinib koʻring.'))})}
 const common={tab:d=>show(d.k),close,as:d=>as(d.k),share,start:()=>run(start)};
-$('app').addEventListener('click',e=>{const l=e.target.closest('[data-l]');if(l){setLang(l.dataset.l);if(ME?.linked)api('lang',{lang:L}).catch(()=>0);close();mode?draw():gate(gate.k);return}
+$('app').addEventListener('click',e=>{const l=e.target.closest('[data-l]');if(l){TY.reset();setLang(l.dataset.l);if(ME?.linked)api('lang',{lang:L}).catch(()=>0);close();mode?draw():gate(gate.k);return}
   if(e.target.id==='veil')return close();const b=e.target.closest('[data-a]');if(!b)return;const f=common[b.dataset.a]||(mode==='staff'?SA:PA)[b.dataset.a]||PA[b.dataset.a];f?.(b.dataset)});
 $('app').addEventListener('change',e=>{const f=e.target.files?.[0];if(!f)return;e.target.id==='docfile'?PA.file(f):S.file(e.target.id,f);e.target.value=''});
 $('app').addEventListener('input',e=>S.typing(e.target));
 addEventListener('keydown',e=>{if(e.key==='Escape')close();if($('view').classList.contains('o')&&/Arrow(Left|Right)/.test(e.key))P.go(e.key==='ArrowLeft'?-1:1)});
 // Вернулись в окно через минуту или позже: перечитываем, вдруг садик что-то отметил
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&mode&&!isOpen()&&Date.now()-at>6e4){at=Date.now();(mode==='staff'?S.load(tab):P.load()).then(()=>draw()).catch(()=>0)}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&mode&&!isOpen()&&tab!=='toy'&&Date.now()-at>6e4){at=Date.now();(mode==='staff'?S.load(tab):P.load()).then(()=>draw()).catch(()=>0)}});
 document.querySelector('.top .mark').innerHTML=mark;
 $('splash').innerHTML=`<svg viewBox="240 12 820 766"><path class="ln" pathLength="1" d="${LOGO.w}"/><g class="fl">${glyph('#F8F1E4')}</g></svg>`;
 if(tg){tg.ready();tg.expand();for(const f of['setHeaderColor','setBackgroundColor','setBottomBarColor'])try{tg[f]?.('#F8F1E4')}catch{}tg.disableVerticalSwipes?.();tg.BackButton?.onClick(close)}

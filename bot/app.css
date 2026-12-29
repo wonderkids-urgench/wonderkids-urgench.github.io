@@ -172,3 +172,28 @@ h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--serif);font-weight:600;line-heigh
 .cr{background:var(--card);box-shadow:inset 0 0 0 1px #EADDC4;padding:12px;display:grid;gap:11px;border-radius:26px}.cr.ok{background:var(--sage)}.cr.ed{box-shadow:inset 0 0 0 2.5px var(--or)}.ct{display:flex;align-items:center;gap:13px;line-height:1.22}.ct>div{flex:1}.ct b{font-weight:600;font-size:17px;display:block}.ct small{color:var(--mut);font-size:14px}.cr.ok small{color:#4a5a4f}.cr .duo{grid-template-columns:1.25fr 1fr}.cr .btn{min-height:46px}.cr p{margin-bottom:8px}.cr p b{font-weight:600}
 .stp{display:grid;grid-template-columns:58px 1fr 58px;gap:8px}.stp button{height:54px;border-radius:20px;background:var(--or);color:#2b1505;font:600 28px/1 Jost;text-align:center;box-shadow:0 4px 0 #B95F1D}.stp button:active{transform:translateY(3px);box-shadow:0 1px 0 #B95F1D}.stp input{border:0;border-radius:18px;background:#fff;box-shadow:inset 0 0 0 1.5px #D9CBAC;text-align:center;font:600 26px/1 var(--serif);color:var(--g);width:100%}
 .opt small{font-size:14px;color:var(--mut);text-align:right}
+/* раздел «Игрушки» */
+.pn{position:absolute;right:16px;top:16px;width:112px;border-radius:9px;transform:rotate(5deg);filter:drop-shadow(0 8px 10px #1d3b3255)}
+.toyw,.toyc{color:#2b1505}.toyw{min-height:168px}.toyw .pn{width:120px;right:20px}
+.toyc{min-height:158px}.toyc small,.toyh small{display:inline-block;margin-top:12px;font-weight:600;font-size:14px;background:#fffbf3;color:var(--ink);border-radius:14px;padding:4px 11px;line-height:1.25}
+.toyc:nth-of-type(even) .pn{transform:rotate(-4deg)}
+.c-ye{background:var(--ye)}.c-sage{background:var(--sage)}.c-or{background:var(--or)}.c-gd{background:var(--gd)}.c-ye,.c-or{color:#2b1505}.c-sage{color:var(--ink)}.toyc.c-gd,.toyh.c-gd{color:var(--cream)}
+.toyh{min-height:216px}.toyh .pn{width:128px;top:18px}
+.bkb{display:inline-flex;align-items:center;gap:8px;min-height:44px;justify-self:start;color:var(--g);font-weight:600;padding:0 12px 0 4px;margin:-4px 0 -6px}.bkb svg{width:18px}
+.tx{font-size:17px;line-height:1.45;padding:2px 4px}
+.tvr{display:flex;align-items:center;gap:13px;width:100%;min-height:68px;padding:6px 10px 6px 6px;border-radius:20px;box-shadow:inset 0 0 0 1px #D9CBAC;line-height:1.25}.tvr b{display:block;font-weight:600;color:var(--g)}.tvr small{color:var(--mut);font-size:14px}
+.tvr i{position:relative;flex:none;width:56px;height:56px}.tvr img{width:56px;height:56px;border-radius:15px;object-fit:cover;display:block}.tvr em{position:absolute;inset:14px;border-radius:50%;background:#fffbf3;color:var(--g);display:grid;place-items:center}.tvr em svg{width:14px;height:14px;display:block}
+.tvo{border-radius:26px;overflow:hidden;background:var(--gd);color:var(--cream)}.tvo video{display:block;width:100%;aspect-ratio:4/5;background:var(--gd)}.tvo p{padding:12px 18px 2px;min-height:78px;font-size:17px;line-height:1.35}.tvo button{min-height:46px;padding:0 18px;font-weight:600;color:var(--ye)}
+.sk{display:grid;gap:2px}.sk div{display:flex;align-items:center;gap:14px;min-height:78px;line-height:1.28}.sk img{width:66px;height:66px;flex:none}.sk b{display:block;font:600 18px var(--serif)}.sk small{font-size:15px;color:var(--mut)}
+.ag{display:grid;gap:13px}.ag div{display:grid;grid-template-columns:76px 1fr;gap:12px;line-height:1.35}.ag b{font-weight:600;color:#A5480B}
+.ask{background:var(--g);color:var(--cream)}.ask span{font-size:15px;color:#DCE8DF}.ask h2{font-size:24px;margin-top:4px}.hm{background:var(--sand)}.sf{background:#F1D3B4}.hm p,.sf p{margin-top:6px;line-height:1.4}
+.ts{margin:0!important}.ts li{align-items:flex-start!important}
+.toyr{padding-left:14px}.toyr .pn{position:static;width:54px;height:auto;transform:none;border-radius:5px;margin:0 6px}.toyr small{font-size:14px;color:var(--mut)}.toyr.off .pn{filter:grayscale(1);opacity:.6}.toyr u{color:var(--g);font-weight:600}
+@media(max-width:385px){.pn{width:98px}.toyh .pn,.toyw .pn{width:106px}}
+/* панель целиком: перебиваем общий .hero img */
+.hero .pn{top:50%;bottom:auto;left:auto;right:18px;height:auto;margin:0;translate:0 -50%;transform:rotate(4deg)}
+.toyc .pn{width:88px;right:26px}.toyw .pn{width:98px;right:28px}.toyh .pn{width:122px;right:20px}
+.toyc:nth-of-type(even) .pn{transform:rotate(-4deg)}
+.ag{padding-top:16px!important;padding-bottom:16px!important}
+@media(max-width:385px){.toyh .pn{width:112px}}
+.tch{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:2px 14px}.tch button{flex:none;white-space:nowrap}
