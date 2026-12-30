@@ -8,7 +8,8 @@ const LD=[['Не знаю этот язык','Bu tilni bilmayman'],['Знаю о
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const KEY='wk-vakansiya',fresh=()=>({step:0,key:crypto.randomUUID?.()||'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(+c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>+c/4).toString(16)),works:[],o:{rels:[]}});
 let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch{}if(!S?.key||!S.o?.rels)S=fresh();if(S.job==='yaz')delete S.job;
-let lang=S.lang||(/^ru/i.test(navigator.language)?'ru':'uz'),photo=null,photoUrl='',file=null,errs={},busy=false;
+const asked=new URLSearchParams(location.search).get('l');
+let lang=(/^(ru|uz)$/.test(asked)&&asked)||S.lang||(/^ru/i.test(navigator.language)?'ru':'uz'),photo=null,photoUrl='',file=null,errs={},busy=false;
 const _=(r,u)=>lang==='ru'?r:u,w=p=>p[lang==='ru'?0:1],save=()=>{try{localStorage.setItem(KEY,JSON.stringify({...S,lang}))}catch{}};
 const get=k=>k.split('.').reduce((o,x)=>o?.[x],S),set=(k,v)=>{const p=k.split('.'),l=p.pop();p.reduce((o,x)=>o[x],S)[l]=v;save()};
 const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),4500)};
