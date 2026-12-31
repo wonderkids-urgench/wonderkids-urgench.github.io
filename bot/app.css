@@ -236,3 +236,7 @@ h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--serif);font-weight:600;line-heigh
 .f textarea{display:block;width:100%;min-height:76px;border-radius:20px;border:1.5px solid #D9C9A6;background:var(--card);padding:12px 16px;font:inherit;color:var(--ink);resize:none}
 .gc>.lk{flex:none;display:grid}.dotted{font-style:normal;margin-left:auto}.two .grs{padding-top:150px}@media(max-width:380px){.two .w h2{font-size:18.5px}}
 .gar [aria-pressed=true] .gd{box-shadow:0 0 0 1.5px var(--cream)}
+
+/* Вонди */
+.hi{background:var(--or);color:#2b1505;min-height:132px;padding:16px 18px 16px 136px;display:flex;align-items:center;line-height:1.28}.hi>img{position:absolute;left:12px;top:12px;width:116px}.hi small{font-size:13.5px;font-weight:600}.hi h2{font-size:23px;margin:1px 0 4px}.hi p{font-size:15.5px}
+.vf{background:var(--sage);text-align:center;padding:20px 22px 24px}.vf img{height:220px;display:block;margin:0 auto 10px}.vf p{margin-top:6px;line-height:1.35}
