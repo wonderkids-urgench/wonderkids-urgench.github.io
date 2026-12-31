@@ -1,6 +1,7 @@
 // Кабинет на сайте. Экраны те же, что в боте: страница берёт их из ../bot/, поэтому новые функции бота появляются здесь сами.
 // Вход: номер, код от бота, дальше длинный ключ (90 дней). Ключ меняется на подпись, которой живёт час, её и ждут функции бота.
 import {vondi} from '../site/vondi.js';
+const TRY=new URLSearchParams(location.search).has('proba');   // пробный кабинет с выдуманной семьёй, см. proba.js
 const KEY='wk-key',BASE=window.WK_API.replace(/bot$/,''),raw=window.fetch.bind(window),$=i=>document.getElementById(i),T=(r,u)=>window.L==='uz'?u:r;
 let key=null;try{key=localStorage.getItem(KEY)}catch{}
 const post=async d=>{const r=await raw(BASE+'web',{method:'POST',body:JSON.stringify(d)});return r.json()};
@@ -12,25 +13,27 @@ const fresh=()=>Date.now()<till?init:(job??=(async()=>{try{const r=await post({a
 const drop=()=>{key=null;init='';till=0;try{localStorage.removeItem(KEY)}catch{}};
 const home=()=>{drop();location.reload()};
 async function start(){
-  await fresh();
+  if(!TRY)await fresh();
   // Язык, который человек сам выбрал на сайте, важнее сохранённого в боте. Остальным оставляем язык бота
-  let mine=0;try{mine=localStorage.getItem('wk-lang-mine');localStorage.removeItem('wk-lang-mine')}catch{}if(mine)await raw(BASE+'bot',{method:'POST',body:JSON.stringify({a:'lang',init,lang:window.L})}).catch(()=>0);
-  const go=u=>window.open(u,'_blank','noopener'),none=()=>{};
-  window.Telegram={WebApp:{get initData(){return init},initDataUnsafe:{user:{language_code:window.L}},ready:none,expand:none,openLink:go,openTelegramLink:go,BackButton:{show:none,hide:none,onClick:none}}};
-  window.fetch=async(u,o)=>{if(typeof u!=='string'||!o?.body||!u.startsWith(BASE)||!/^(bot|toys|care|yard|quiz|peek)$/.test(u.slice(BASE.length)))return raw(u,o);
+  let mine=0;if(!TRY)try{mine=localStorage.getItem('wk-lang-mine');localStorage.removeItem('wk-lang-mine')}catch{}if(mine)await raw(BASE+'bot',{method:'POST',body:JSON.stringify({a:'lang',init,lang:window.L})}).catch(()=>0);
+  const go=u=>window.open(u,'_blank',u.startsWith('blob:')?'':'noopener'),none=()=>{};
+  window.Telegram={WebApp:{get initData(){return TRY?'proba':init},initDataUnsafe:{user:{language_code:window.L}},ready:none,expand:none,openLink:go,openTelegramLink:go,BackButton:{show:none,hide:none,onClick:none}}};
+  if(!TRY)window.fetch=async(u,o)=>{if(typeof u!=='string'||!o?.body||!u.startsWith(BASE)||!/^(bot|toys|care|yard|quiz|peek)$/.test(u.slice(BASE.length)))return raw(u,o);
     let i;try{i=await fresh()}catch(e){if(e.code==='auth')home();throw e}
     let b=o.body;if(b instanceof FormData)b.set('init',i);else if(typeof b==='string')b=JSON.stringify({...JSON.parse(b),init:i});
     const r=await raw(u,{...o,body:b});if(r.status===401)till=0;return r};
   const doc=new DOMParser().parseFromString(await(await raw('../bot/index.html',{cache:'no-cache'})).text(),'text/html'),app=doc.querySelector('.app');if(!app)throw bad('net');
+  if(TRY)(await import('./proba.js?v=a71c30d2')).proba(app,new URL('../',location.href).href);
   const css=[...doc.querySelectorAll('link[rel=stylesheet]')].map(l=>l.getAttribute('href')).filter(h=>!/^https?:/.test(h)),js=[...doc.querySelectorAll('script[src]')].filter(s=>!/^https?:/.test(s.getAttribute('src')));
   const at=new URL('../bot/',location.href).href;
-  const wide=document.createElement('link');wide.rel='stylesheet';wide.href=new URL('desk.css?v=ebf0ce07',location.href).href;
+  const wide=document.createElement('link');wide.rel='stylesheet';wide.href=new URL('desk.css?v=a71c30d2',location.href).href;
   await Promise.all([...css.map(h=>{const l=document.createElement('link');l.rel='stylesheet';l.href=at+h;return l}),wide].map(l=>new Promise(ok=>{l.onload=l.onerror=ok;document.head.append(l)})));
   const b=document.createElement('base');b.href=at;document.head.prepend(b);
   $('lcss').disabled=true;$('login').remove();document.body.prepend(app);
-  const out=document.createElement('button');out.className='exit';out.innerHTML='<span lang="ru">Выйти</span><span lang="uz">Chiqish</span>';out.onclick=async()=>{const s=key;drop();try{await post({a:'out',s})}catch{}location.href=new URL('../',at).href};
+  const out=document.createElement('button');out.className='exit';out.innerHTML='<span lang="ru">Выйти</span><span lang="uz">Chiqish</span>';out.onclick=async()=>{if(TRY)return leave(new URL('../',at).href);const s=key;drop();try{await post({a:'out',s})}catch{}location.href=new URL('../',at).href};
   app.querySelector('.top').append(out);
-  for(const s of js){const n=document.createElement('script');n.src=at+s.getAttribute('src');if(s.type)n.type=s.type;n.async=false;document.body.append(n)}
+  for(const s of js){if(TRY&&/config\.js/.test(s.getAttribute('src')))continue;   // адрес сервера пробному кабинету не нужен
+    const n=document.createElement('script');n.src=at+s.getAttribute('src');if(s.type)n.type=s.type;n.async=false;document.body.append(n)}
 }
 
 // ---- вход
@@ -54,4 +57,4 @@ code.addEventListener('input',()=>{code.value=code.value.replace(/\D/g,'').slice
 $('again').onclick=()=>ask('e2');$('chg').onclick=()=>{$('st1').hidden=false;$('st2').hidden=true;$('tgm').classList.remove('o');$('ph').focus()};
 setLang(L);
 // Ключ уже есть: сразу открываем кабинет, страница входа не мелькает
-if(key)start().then(arrive,e=>{show(e.code==='auth'?'':'net');arrive()});else arrive();
+if(key||TRY)start().then(arrive,e=>{show(e.code==='auth'?'':'net');arrive()});else arrive();
