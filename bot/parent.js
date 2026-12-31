@@ -1,10 +1,10 @@
 // Кабинет родителя
-import * as TY from './toys.js?v=875ce1a4';
-import * as BB from './book.js?v=875ce1a4';
-import * as PK from './peek.js?v=875ce1a4';
-import * as CA from './care.js?v=875ce1a4';
-import * as YD from './yard.js?v=875ce1a4';
-import {$,tg,T,LOGO,I,glyph,NAV,paper,L,t,TODAY,_,pl,esc,som,dot,dow,mo,addD,addM,dimS,dl,my,hm,buz,good,src,api,run,head,open,close,toast,block,field,vals,setBoy} from './lib.js?v=875ce1a4';
+import * as TY from './toys.js?v=e73966db';
+import * as BB from './book.js?v=e73966db';
+import * as PK from './peek.js?v=e73966db';
+import * as CA from './care.js?v=e73966db';
+import * as YD from './yard.js?v=e73966db';import * as QZ from './quiz.js';
+import {$,tg,T,LOGO,I,glyph,NAV,paper,L,t,TODAY,_,pl,esc,som,dot,dow,mo,addD,addM,dimS,dl,my,hm,buz,good,src,api,run,head,open,close,toast,block,field,vals,setBoy} from './lib.js?v=e73966db';
 export let DB=null;let peek=false;export const setPeek=v=>{peek=v};let kidId=0,mi='',flt='all';
 export const nav=()=>[['kid',t.nav[0],NAV[0]],['cal',t.nav[1],NAV[1]],['srv',t.nav4,NAV[2]],['alb',t.nav[2],NAV[3]],['doc',t.dc,NAV[4]]];
 export async function load(id=kidId){const care=()=>CA.post('home',{kid:+id}).catch(()=>null),[d,c]=peek&&id==='demo'?[await PK.load(id)]:await Promise.all([peek?PK.load(id):api('parent',{kid:id}),care()]);kidId=id;DB=d;DB.open=new Set(d.open);DB.V=Object.fromEntries(d.visits.map(v=>[v.day,v]));CA.setKid({...d.child,id:+id||0,vis:DB.V[TODAY]},c||d.care||null);setBoy(d.child.sex==='m');mi=mi||TODAY.slice(0,8)+'01'}
@@ -48,6 +48,7 @@ ${cubes(k,DB.payments)}${due?`<div class="due"><span>${dueNow(k,p,1)?_('К оп�
 <button class="w att" data-a="cal"><h2>${t.att}</h2><div class="t num">${x.a!=null?hm(x.b??x.a):'–'}</div><p>${x.a!=null?`${x.b!=null?t.went:t.came} ${t.today}`:x.off?t.nob:t.nomark}</p><div class="week">${[0,1,2,3,4].map(i=>{const q=day(addD(mon,i));return `<i class="${q&&!q.wait?q.off?'off':'on':''}">${t.wd[i]}</i>`}).join('')}</div><p style="margin-top:12px">${b?t.inm(L==='ru'?t.mp[mo(m)]:t.mon[mo(m)],a,b):''}</p><img src="img/clock.webp" alt=""></button>
 ${CA.widgets()}
 ${YD.widget()}
+${QZ.widget()}
 <button class="w ext" data-a="tab" data-k="srv"><h2>${t.sv}</h2><div class="t num">${som(price('paid'))}<small> ${t.cur}</small></div><p>${t.xp}</p><p class="ln2">${t.home(times(k=>k==='late'),times(k=>k==='wend'))}</p><img src="img/lamp.webp" alt=""></button>
 <button class="w dw" data-a="tab" data-k="doc"><h2>${t.dc}</h2><p>${t.dp}</p><p class="ln2">${t.dn(DB.docs.length+DB.books.length)}</p><img src="img/docs.webp" alt=""></button>
 ${BB.widget()}
