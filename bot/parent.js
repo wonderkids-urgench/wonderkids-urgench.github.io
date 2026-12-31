@@ -1,10 +1,10 @@
 // Кабинет родителя
-import * as TY from './toys.js?v=e73966db';
-import * as BB from './book.js?v=e73966db';
-import * as PK from './peek.js?v=e73966db';
-import * as CA from './care.js?v=e73966db';
-import * as YD from './yard.js?v=e73966db';import * as QZ from './quiz.js';
-import {$,tg,T,LOGO,I,glyph,NAV,paper,L,t,TODAY,_,pl,esc,som,dot,dow,mo,addD,addM,dimS,dl,my,hm,buz,good,src,api,run,head,open,close,toast,block,field,vals,setBoy} from './lib.js?v=e73966db';
+import * as TY from './toys.js?v=fb04ce33';
+import * as BB from './book.js?v=fb04ce33';
+import * as PK from './peek.js?v=fb04ce33';
+import * as CA from './care.js?v=fb04ce33';
+import * as YD from './yard.js?v=fb04ce33';import * as QZ from './quiz.js';
+import {$,tg,T,LOGO,I,glyph,NAV,paper,L,t,TODAY,_,pl,esc,som,dot,dow,mo,addD,addM,dimS,dl,my,hm,buz,good,src,api,run,head,open,close,toast,block,field,vals,setBoy} from './lib.js?v=fb04ce33';
 export let DB=null;let peek=false;export const setPeek=v=>{peek=v};let kidId=0,mi='',flt='all';
 export const nav=()=>[['kid',t.nav[0],NAV[0]],['cal',t.nav[1],NAV[1]],['srv',t.nav4,NAV[2]],['alb',t.nav[2],NAV[3]],['doc',t.dc,NAV[4]]];
 export async function load(id=kidId){const care=()=>CA.post('home',{kid:+id}).catch(()=>null),[d,c]=peek&&id==='demo'?[await PK.load(id)]:await Promise.all([peek?PK.load(id):api('parent',{kid:id}),care()]);kidId=id;DB=d;DB.open=new Set(d.open);DB.V=Object.fromEntries(d.visits.map(v=>[v.day,v]));CA.setKid({...d.child,id:+id||0,vis:DB.V[TODAY]},c||d.care||null);setBoy(d.child.sex==='m');mi=mi||TODAY.slice(0,8)+'01'}
@@ -38,9 +38,15 @@ const pr=q=>{const m=Math.min(...q.v.map(v=>v.price));return `${q.v.length>1&&t.
 const wdn=s=>s===TODAY?t.today:t.wd[dow(s)]+(mo(s)===mo(TODAY)?'':', '+t.ms[mo(s)]);
 const cls=q=>'c-'+(q.code||'n'+q.id%3),img=q=>`img/${q.img}.webp`;
 
+// Вонди здоровается и коротко говорит, где сейчас ребёнок
+const hello=()=>{const h=new Date(Date.now()+18e6).getUTCHours(),n=esc(DB.child.first),m=DB.child.sex==='m',x=day(TODAY);
+const hi=h<5||h>22?_('Здравствуйте!','Assalomu alaykum!'):h<11?_('Доброе утро!','Xayrli tong!'):h<17?_('Добрый день!','Xayrli kun!'):_('Добрый вечер!','Xayrli kech!');
+const p=x.b!=null?_(`${n} ${m?'ушёл':'ушла'} домой в ${hm(x.b)}. Приятного отдыха вместе!`,`${n} ${hm(x.b)} da uyga ketdi. Birga maroqli dam oling!`):x.a!=null?_(`${n} в садике с ${hm(x.a)}.${h<17?' Хорошего вам дня!':''}`,`${n} soat ${hm(x.a)} dan bogʻchada.${h<17?' Kuningiz yaxshi oʻtsin!':''}`):x.off||CA.away()?_(`${n} сегодня дома. Ждём в садике!`,`${n} bugun uyda. Bogʻchada kutamiz!`):dow(TODAY)>4?_('Садик сегодня отдыхает. Хороших выходных!','Bogʻcha bugun dam oladi. Dam olish kuningiz maroqli oʻtsin!'):h>16?_('Отметки о приходе сегодня не было.','Bugun kelgani belgilanmadi.'):_(`Как только ${n} придёт в садик, время появится здесь.`,`${n} bogʻchaga kelishi bilan vaqti shu yerda koʻrinadi.`);
+return `<section class="w hi"><img src="img/vondi-wave.webp" alt="${_('Зайчик Вонди','Quyoncha Vondi')}"><div><small>${_('Вонди','Vondi')}</small><h2>${hi}</h2><p>${p}</p></div></section>`};
+
 export const W={pick:()=>CA.W.pick(),grow:()=>CA.W.grow(),gbook:()=>CA.W.gbook(),book:()=>BB.list('kid'),page:()=>{BB.setKid({id:kidId,...DB.child});return BB.one()},toys:()=>TY.list('par'),toy:()=>TY.one('par'),
 kid(){const c=DB.child,k=DB.contract,p=paid(),m=TODAY.slice(0,8)+'01',[a,b]=stat(m),x=day(TODAY),mon=addD(TODAY,-dow(TODAY)),due=k?dueNow(k,p):0,md=x.med.at(-1);
-return `<section class="w kid"><svg class="bgw" viewBox="262 34 776 722" aria-hidden="true"><path fill="#fff" d="${LOGO.w}"/></svg>
+return `${hello()}<section class="w kid"><svg class="bgw" viewBox="262 34 776 722" aria-hidden="true"><path fill="#fff" d="${LOGO.w}"/></svg>
 <div class="r">${photo(c)}<div><h1>${[c.last,c.first,c.middle].filter(Boolean).map(s=>`<span>${esc(s)}</span>`).join('')}</h1><div class="d"><span class="num">${dot(c.born)} · ${t.y(age(c.born))}</span><span>${_('Группа: ','Guruh: ')+c.group[L]}</span></div></div></div>
 ${k?`<dl class="con"><div><dt>${t.no}</dt><dd class="num">${esc(k.no)}</dd></div><div><dt>${t.date}</dt><dd class="num">${dot(k.date)}</dd></div><div><dt>${t.sum}</dt><dd class="num">${som(k.monthly*k.months)}</dd></div></dl>`:''}</section>
 ${k?`<section class="w pay"><div class="h"><div><span class="cap">${t.left}</span><div class="big num">${som(Math.max(0,k.monthly*k.months-p))} <small>${t.cur}</small></div></div><div class="done"><span class="cap">${t.paid}</span><b class="num">${som(p)}</b></div></div>
@@ -71,7 +77,7 @@ alb(){const A=DB.album.filter(p=>flt==='all'||(flt==='v')===p.v),G=[...new Set(A
 const c=p=>p.h>p.w*1.15?'t':n++%3?'':'wd';
 return `<section class="w ah"><h1>${t.album}: ${esc(DB.child.first)}</h1><p>${t.ahp}</p><img src="img/album.webp" alt=""></section><button class="btn" data-a="how">${t.how}</button>
 <div class="seg">${[['all',t.all],['p',t.ph],['v',t.vi]].map(([k,n])=>`<button data-a="flt" data-k="${k}" aria-pressed="${flt===k}">${n}</button>`).join('')}</div>
-${G.map(q=>`<h2 class="mth">${my(q+'-01')}</h2><div class="gal">${A.filter(p=>p.d.startsWith(q)).map(p=>`<button class="${c(p)}" data-a="pic" data-id="${p.id}" aria-label="${p.v?t.vi:t.ph}, ${dl(p.d)}">${p.th?`<img src="${src(p.th)}" alt="" loading="lazy">`:''}${p.v?`<span class="pl">${I.play}</span>`:''}</button>`).join('')}</div>`).join('')||`<p class="cap">${t.empty}</p>`}`},
+${G.map(q=>`<h2 class="mth">${my(q+'-01')}</h2><div class="gal">${A.filter(p=>p.d.startsWith(q)).map(p=>`<button class="${c(p)}" data-a="pic" data-id="${p.id}" aria-label="${p.v?t.vi:t.ph}, ${dl(p.d)}">${p.th?`<img src="${src(p.th)}" alt="" loading="lazy">`:''}${p.v?`<span class="pl">${I.play}</span>`:''}</button>`).join('')}</div>`).join('')||(DB.album.length?`<p class="cap">${t.empty}</p>`:`<section class="w vf"><img src="img/vondi-foto.webp" alt=""><h2>${_('Вонди ждёт первый снимок','Vondi birinchi suratni kutmoqda')}</h2><p>${_('Перешлите боту фото из канала садика, и альбом начнётся.','Bogʻcha kanalidagi suratni botga yuboring, albom shundan boshlanadi.')}</p></section>`)}`},
 doc(){return `<section class="w dh"><h1>${t.dc}</h1><p>${t.dp}</p><img src="img/docs.webp" alt=""></section>${books(DB.books)}<button class="btn" data-a="dadd">${t.dadd}</button>${docList(DB.docs,dname)}<p class="foot" style="padding-top:4px">${t.dwho}</p>`}};
 export const docList=(docs,nm)=>Object.keys(t.dk).map(k=>{const A=docs.filter(o=>o.k===k);return `<section class="fold"><h2 class="mth">${t.dk[k]}</h2>${A.map(o=>`<button class="dcr" data-a="doc" data-id="${o.id}">${o.pdf?paper:`<img src="${src(o.src)}" alt="" loading="lazy">`}<span><b>${nm(o)}</b><small>${t.by[o.by]}, ${dl(o.d)}</small></span></button>`).join('')||(k==='contract'?`<div class="dcr none"><span><b>${t.dnone}</b><small>${t.by.kg.replace('Добавил','Добавит').replace('qoʻshdi','qoʻshadi')}</small></span></div>`:`<button class="dcr none" data-a="dadd" data-k="${k}"><i>+</i><span><b>${t.dnone}</b><small>${t.dadd}</small></span></button>`)}</section>`}).join('');
 

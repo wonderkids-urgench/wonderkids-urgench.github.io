@@ -1,12 +1,12 @@
-import {$,tg,mark,glyph,LOGO,ME,L,t,_,esc,api,run,open,close,isOpen,setLang,setMe,setBoy,toast,block,head} from './lib.js?v=e73966db';
-import * as P from './parent.js?v=e73966db';
-import * as S from './staff.js?v=e73966db';
-import * as TY from './toys.js?v=e73966db';
-import * as BB from './book.js?v=e73966db';
-import * as PK from './peek.js?v=e73966db';
-import * as CA from './care.js?v=e73966db';
-import * as YD from './yard.js?v=e73966db';
-import * as QZ from './quiz.js?v=e73966db';
+import {$,tg,mark,glyph,LOGO,ME,L,t,_,esc,api,run,open,close,isOpen,setLang,setMe,setBoy,toast,block,head} from './lib.js?v=fb04ce33';
+import * as P from './parent.js?v=fb04ce33';
+import * as S from './staff.js?v=fb04ce33';
+import * as TY from './toys.js?v=fb04ce33';
+import * as BB from './book.js?v=fb04ce33';
+import * as PK from './peek.js?v=fb04ce33';
+import * as CA from './care.js?v=fb04ce33';
+import * as YD from './yard.js?v=fb04ce33';
+import * as QZ from './quiz.js?v=fb04ce33';
 let mode='',tab='',at=0,back=null;           // mode: staff, id ребёнка или peek (руководитель смотрит как родитель)
 const V=()=>mode==='staff'?S:P;
 const ui={cur:()=>tab,draw,tab:k=>show(k),peek:id=>peek(id)};
@@ -28,11 +28,11 @@ async function quiz(id){if(mode==='peek')return toast(_('Это просмотр
 async function peek(id){return run(async()=>{const from=mode==='staff'?tab:back;P.setPeek(true);try{await Promise.all([P.load(id==='demo'?id:+id),YD.boot()])}catch(e){P.setPeek(false);throw e}back=from;close();TY.reset();BB.reset();mode='peek';tab='kid';at=Date.now();draw(1);return true})}
 async function unpeek(){return run(async()=>{const k=back||S.home();await S.load(k);P.setPeek(false);close();TY.reset();BB.reset();mode='staff';tab=k;at=Date.now();draw(1);return true})}
 function gate(kind){mode='';P.setPeek(false);$('peek').hidden=true;setBoy(false);$('nav').hidden=true;const x={
-  phone:[_('Здравствуйте!','Assalomu alaykum!'),_('Отправьте свой номер телефона. Мы сверим его с договором и откроем ваш кабинет.','Telefon raqamingizni yuboring. Uni shartnoma bilan solishtirib, kabinetingizni ochamiz.'),`<button class="btn or" data-a="share">${_('Отправить мой номер','Raqamimni yuborish')}</button>`],
+  phone:[_('Здравствуйте!','Assalomu alaykum!'),_('Я Вонди, зайчик Wonder Kids. Отправьте свой номер телефона: мы сверим его с договором и откроем ваш кабинет.','Men Vondiman, Wonder Kids quyonchasi. Telefon raqamingizni yuboring. Uni shartnoma bilan solishtirib, kabinetingizni ochamiz.'),`<button class="btn or" data-a="share">${_('Отправить мой номер','Raqamimni yuborish')}</button>`],
   none:[_('Номера нет в списке','Raqam roʻyxatda yoʻq'),_(`Номер ${esc(ME?.phone||'')} не найден. Позвоните в садик, и мы его добавим.`,`${esc(ME?.phone||'')} raqami topilmadi. Bogʻchaga qoʻngʻiroq qiling, uni qoʻshamiz.`),`<a class="btn or" href="tel:+998884347777">+998 88 434 77 77</a><button class="more" data-a="start">${_('Проверить ещё раз','Yana tekshirish')}</button>`],
   bot:[_('Откройте через бота','Bot orqali oching'),_('Кабинет работает внутри Telegram: так мы знаем, что это вы.','Kabinet Telegram ichida ishlaydi: shunda bu siz ekaningizni bilamiz.'),''],
   net:[_('Нет связи','Aloqa yoʻq'),_('Проверьте интернет и попробуйте ещё раз.','Internetni tekshirib, qayta urinib koʻring.'),`<button class="btn or" data-a="start">${_('Попробовать ещё раз','Qayta urinish')}</button>`]}[kind];gate.k=kind;
-  $('scr').innerHTML=`<section class="w gate"><img src="img/${kind==='phone'?'key':'w'}.webp" alt=""><h1>${x[0]}</h1><p>${x[1]}</p>${x[2]}</section><footer class="foot">${block()}${kind==='none'?'':'<a href="tel:+998884347777">+998 88 434 77 77</a>'}</footer>`}
+  $('scr').innerHTML=`<section class="w gate"><img src="img/vondi-${kind==='phone'||kind==='bot'?'wave':'oops'}.webp" alt=""><h1>${x[0]}</h1><p>${x[1]}</p>${x[2]}</section><footer class="foot">${block()}${kind==='none'?'':'<a href="tel:+998884347777">+998 88 434 77 77</a>'}</footer>`}
 let go=location.search;
 async function start(){
   if(!tg?.initData){gate('bot');return false}

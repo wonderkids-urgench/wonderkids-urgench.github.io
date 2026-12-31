@@ -1,6 +1,6 @@
 // «Войти как родитель»: руководитель видит кабинет глазами родителя. Настоящих детей отдаёт функция Supabase peek, пример с выдуманной Лолой собирается здесь
-import {tg,ME,TODAY,_,L,setMe,api,esc,dow,addD,addM} from './lib.js?v=e73966db';
-import {SKILL} from './growdata.js?v=e73966db';
+import {tg,ME,TODAY,_,L,setMe,api,esc,dow,addD,addM} from './lib.js?v=fb04ce33';
+import {SKILL} from './growdata.js?v=fb04ce33';
 const T=(ru,uz)=>L==='ru'?ru:uz;
 async function real(kid){let r;try{r=await(await fetch(window.WK_API.replace(/bot$/,'peek'),{method:'POST',body:JSON.stringify({init:tg?.initData||'',kid})})).json()}catch{throw{code:'net'}}if(r.error)throw{code:r.error};setMe({...ME,today:r.today});return r}
 // Меню, услуги и путеводитель настоящие, остальное выдумано и всегда отсчитывается от сегодняшнего дня
