@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Кабинет Wonder Kids</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#284E43">
+<link rel="icon" href="../site/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Lora:wght@500;600&family=Baloo+2:wght@800&display=swap">
+<link rel="stylesheet" href="login.css?v=ebf0ce07" id="lcss">
+<script>try{if(sessionStorage.getItem('wk-wipe')){sessionStorage.removeItem('wk-wipe');document.documentElement.classList.add('cov')}if(localStorage.getItem('wk-key'))document.documentElement.classList.add('has')}catch(e){}</script>
+</head>
+<body>
+<main class="view" id="login">
+<header><a class="bk" href="../" data-leave data-uz="Saytga">На сайт</a><button class="lng" data-lang>UZ</button></header>
+<div class="lg">
+<form id="lf" novalidate>
+<h1 data-uz="Kabinetga kirish">Вход в кабинет</h1>
+<div id="st1"><p data-uz="Shartnomada koʻrsatilgan raqamni kiriting. Kod Telegramda bogʻcha botidan keladi.">Введите номер, который указан в договоре. Код придёт в Telegram от бота садика.</p><label for="ph" data-uz="Telefon raqami">Номер телефона</label><input id="ph" type="tel" inputmode="tel" autocomplete="tel" value="+998 "><p class="er" id="e1" role="alert"></p><button class="btn or" type="submit" data-uz="Kod olish">Получить код</button></div>
+<div id="st2" hidden><p id="sent"></p><label for="code" data-uz="Olti raqamli kod">Код из шести цифр</label><div class="dig"><input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6"><i></i><i></i><i></i><i></i><i></i><i></i></div><p class="er" id="e2" role="alert"></p>
+<details><summary data-uz="Kod kelmadi">Код не пришёл</summary><p data-uz="Kod faqat bogʻcha botini ochgan va raqamini yuborgan kishiga keladi. Botni oching, «Start»ni bosing, raqamingizni yuboring va yana urinib koʻring.">Код приходит тем, кто уже открывал бота садика и отправил ему свой номер. Откройте бота, нажмите «Start», отправьте номер и попробуйте ещё раз.</p><a class="btn line" href="https://t.me/wonder_kids_bot" target="_blank" rel="noopener" data-uz="Botni ochish">Открыть бота</a></details>
+<div class="two"><button type="button" id="chg" data-uz="Boshqa raqam">Другой номер</button><button type="button" id="again"></button></div></div>
+<p class="al"><span data-uz="Bogʻcha xodimlari ham xuddi shunday kiradi.">Сотрудники садика входят так же.</span><br><span data-uz="Hali biz bilan emasmisiz?">Ещё не с нами?</span> <a href="../?zapis=1" data-leave data-uz="Yozilish">Записаться</a></p></form>
+<div class="rt"><div class="tgm" id="tgm" aria-hidden="true"><b>Wonder Kids bot</b><p><span data-uz="Saytga kirish kodi:">Код для входа на сайт:</span> <strong>••• •••</strong></p><p data-uz="Uni hech kimga aytmang.">Никому его не сообщайте.</p></div><div class="vl" id="vl"></div></div>
+</div></main>
+<div id="wipe" aria-hidden="true"></div><div id="vr" aria-hidden="true"></div>
+<script src="../site/i18n.js?v=ebf0ce07"></script><script src="../site/wipe.js?v=ebf0ce07"></script><script src="../bot/config.js"></script>
+<script type="module" src="kabinet.js?v=ebf0ce07"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+/* Вид нового сайта: на компьютере анкета лежит на зелёной стене, рядом Вонди */
+.mark{display:block;border-radius:50%}.vd{display:none}
+#wipe{position:fixed;inset:0;z-index:50;display:flex;pointer-events:none;visibility:hidden}#wipe i{flex:1;margin-right:-1px;display:grid;place-items:center;font:800 clamp(40px,11vw,170px)/1 "Baloo 2",Jost;font-style:normal;transform:translateY(101%)}.cov #wipe{visibility:visible}.cov #wipe i{transform:none}
+#vr{position:fixed;left:0;top:0;width:200px;height:281px;transform-origin:0 0;z-index:51;pointer-events:none;visibility:hidden}#vr svg{display:block;width:100%;height:100%;overflow:visible}
+@media(min-width:1000px){
+body{background:var(--g)}.top{background:var(--g);padding:16px 0}.top .in{max-width:1080px}.top b{color:var(--cream)}.top small{color:#bfd2c6}.top .mark circle{fill:#3a6456}
+main{max-width:720px;margin:10px max(24px,calc(50% - 540px)) 0 auto;background:var(--cream);border-radius:36px;padding:32px 36px 40px;min-height:calc(100vh - 180px);margin-bottom:120px}
+.bar{background:none;box-shadow:none;pointer-events:none}.bar .in{pointer-events:auto;max-width:720px;margin:0 max(24px,calc(50% - 540px)) 0 auto;background:var(--cream);border-radius:34px;padding:12px;box-shadow:0 16px 40px -14px #0009}
+.vd{display:grid;justify-items:center;gap:22px;position:fixed;left:max(24px,calc(50% - 540px));width:290px;top:calc(50vh - 220px)}.vd p{background:var(--card);color:var(--g);font:600 21px/1.25 var(--serif);border-radius:24px;padding:16px 20px;text-align:center;position:relative;text-wrap:balance}.vd p::after{content:"";position:absolute;left:50%;bottom:-9px;width:20px;height:20px;background:inherit;transform:translateX(-50%) rotate(45deg);border-radius:4px}#vd{width:210px}#vd svg{display:block;width:100%;overflow:visible}
+.cubes{max-width:330px}.hero{display:grid;grid-template-columns:1fr 250px;align-items:end;padding-top:30px}.hero h1,.hero p{grid-column:1}.hero h1{font-size:44px;align-self:start}.hero p{padding-bottom:30px;align-self:start}.hero img{grid-column:2;grid-row:1/3;width:100%;margin:0 0 -10px}
+}
