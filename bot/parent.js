@@ -3,7 +3,7 @@ import * as TY from './toys.js?v=fb04ce33';
 import * as BB from './book.js?v=fb04ce33';
 import * as PK from './peek.js?v=fb04ce33';
 import * as CA from './care.js?v=fb04ce33';
-import * as YD from './yard.js?v=fb04ce33';import * as QZ from './quiz.js';
+import * as YD from './yard.js?v=fb04ce33';import * as QZ from './quiz.js?v=fb04ce33';
 import {$,tg,T,LOGO,I,glyph,NAV,paper,L,t,TODAY,_,pl,esc,som,dot,dow,mo,addD,addM,dimS,dl,my,hm,buz,good,src,api,run,head,open,close,toast,block,field,vals,setBoy} from './lib.js?v=fb04ce33';
 export let DB=null;let peek=false;export const setPeek=v=>{peek=v};let kidId=0,mi='',flt='all';
 export const nav=()=>[['kid',t.nav[0],NAV[0]],['cal',t.nav[1],NAV[1]],['srv',t.nav4,NAV[2]],['alb',t.nav[2],NAV[3]],['doc',t.dc,NAV[4]]];
