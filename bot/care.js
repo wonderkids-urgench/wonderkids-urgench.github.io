@@ -1,6 +1,6 @@
 // «Не придёт», «Кто заберёт», «Дневник роста». Данные отдаёт функция Supabase care, подсказки умений в growdata.js
-import {$,I,ME,L,t,TODAY,_,pl,esc,dot,dow,mo,addD,dl,my,hm,buz,good,src,ava,api,run,head,open,close,toast,field,vals} from './lib.js?v=fb04ce33';
-import {SKILL,HOME} from './growdata.js?v=fb04ce33';
+import {$,I,ME,L,t,TODAY,_,pl,esc,dot,dow,mo,addD,dl,my,hm,buz,good,src,ava,api,run,head,open,close,toast,field,vals} from './lib.js?v=3cc0e34c';
+import {SKILL,HOME} from './growdata.js?v=3cc0e34c';
 export const post=(a,d)=>api(a,d,'care');
 let C=null,X=null;                             // родитель: C записи о ребёнке, X сам ребёнок {id, first, sex, born, photo, vis}
 let G=null,Y=null;                             // G группа воспитателя, Y сегодняшний день для руководителя и медсестры
@@ -18,6 +18,7 @@ const shrink=(f,w,h,crop)=>new Promise((ok,no)=>{const u=URL.createObjectURL(f),
 
 // ---------- родитель: виджеты на главной ----------
 const now=()=>C.abs.find(a=>a.d1<=TODAY)||C.abs[0];
+export const state=()=>C,wording=why,relName=rel;
 export const away=()=>!!C?.abs.some(a=>a.d1<=TODAY&&a.d2>=TODAY);
 export const widgets=()=>{if(!C)return'';const a=now(),n=C.trusted.length,g=C.grow[0];
 return `<div class="two"><button class="w abw" data-a="absOpen"><img src="img/bed.webp" alt=""><h2>${a?why(a.reason):_('Не придёт?','Kelmaydimi?')}</h2><p>${a?cap(a.d1>TODAY?span(a.d1,a.d2):a.d2===TODAY?_('только сегодня','faqat bugun'):till(a.d2)):_('Предупредите садик одной кнопкой','Bogʻchani bitta tugma bilan ogohlantiring')}</p></button>

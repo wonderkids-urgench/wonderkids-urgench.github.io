@@ -1,11 +1,11 @@
 // Кабинет родителя
-import * as TY from './toys.js?v=fb04ce33';
-import * as BB from './book.js?v=fb04ce33';
-import * as PK from './peek.js?v=fb04ce33';
-import * as CA from './care.js?v=fb04ce33';
-import * as YD from './yard.js?v=fb04ce33';import * as QZ from './quiz.js?v=fb04ce33';
-import {$,tg,T,LOGO,I,glyph,NAV,paper,L,t,TODAY,_,pl,esc,som,dot,dow,mo,addD,addM,dimS,dl,my,hm,buz,good,src,api,run,head,open,close,toast,block,field,vals,setBoy} from './lib.js?v=fb04ce33';
-export let DB=null;let peek=false;export const setPeek=v=>{peek=v};let kidId=0,mi='',flt='all';
+import * as TY from './toys.js?v=3cc0e34c';
+import * as BB from './book.js?v=3cc0e34c';
+import * as PK from './peek.js?v=3cc0e34c';
+import * as CA from './care.js?v=3cc0e34c';
+import * as YD from './yard.js?v=3cc0e34c';import * as QZ from './quiz.js?v=3cc0e34c';
+import {$,tg,T,LOGO,I,glyph,NAV,paper,L,t,TODAY,_,pl,esc,som,dot,dow,mo,addD,addM,dimS,dl,my,hm,buz,good,src,api,run,head,open,close,toast,block,field,vals,setBoy} from './lib.js?v=3cc0e34c';
+export let DB=null;export const kidNo=()=>kidId;let peek=false;export const setPeek=v=>{peek=v};let kidId=0,mi='',flt='all';
 export const nav=()=>[['kid',t.nav[0],NAV[0]],['cal',t.nav[1],NAV[1]],['srv',t.nav4,NAV[2]],['alb',t.nav[2],NAV[3]],['doc',t.dc,NAV[4]]];
 export async function load(id=kidId){const care=()=>CA.post('home',{kid:+id}).catch(()=>null),[d,c]=peek&&id==='demo'?[await PK.load(id)]:await Promise.all([peek?PK.load(id):api('parent',{kid:id}),care()]);kidId=id;DB=d;DB.open=new Set(d.open);DB.V=Object.fromEntries(d.visits.map(v=>[v.day,v]));CA.setKid({...d.child,id:+id||0,vis:DB.V[TODAY]},c||d.care||null);setBoy(d.child.sex==='m');mi=mi||TODAY.slice(0,8)+'01'}
 const RS={temp:['Температура','Isitma'],bump:['Ушиб или ссадина','Lat yoki shilinish'],belly:['Болит живот','Qorni ogʻridi'],throat:['Горло, кашель, насморк','Tomoq, yoʻtal, tumov'],allergy:['Аллергия','Allergiya'],check:['Плановый осмотр','Rejali koʻrik']};
@@ -15,7 +15,7 @@ const NM={sick:['Болеет','Kasal'],fam:['По семейным обстоя
 export const why=w=>w?(NM[w]?_(...NM[w]):esc(w)):'',whys=()=>Object.keys(NM).map(k=>[k,_(...NM[k])]);
 
 const ord=(s,c)=>DB.orders.find(o=>o.day===s&&o.code===c&&o.s!=='wait');
-function day(s){const v=DB.V[s],x={menu:DB.menu[s],med:DB.med.filter(m=>m.day===s),xs:DB.orders.filter(o=>o.day===s&&o.kind!==3)};
+export function day(s){const v=DB.V[s],x={menu:DB.menu[s],med:DB.med.filter(m=>m.day===s),xs:DB.orders.filter(o=>o.day===s&&o.kind!==3)};
   if(v?.a!=null)return{...x,a:v.a,b:v.b,we:dow(s)>4};
   if(v?.why)return{...x,off:1,why:v.why};
   if(dow(s)>4||s>TODAY||!DB.open.has(s)||s<DB.contract?.date)return s===TODAY?{...x,wait:1}:null;
@@ -97,7 +97,7 @@ function dform(first){const h=head(t.dadd)+`<h3 class="lb">${t.dkind}</h3><div c
 export const badFile=f=>f.size>20*2**20?t.dbig:!['image/jpeg','image/png','image/webp','image/heic','application/pdf'].includes(f.type)?t.dtype:'';
 export function docView(o,nm,del){open($('sheet'),head(nm(o),`${t.by[o.by]}, ${dl(o.d)}`)+`<div class="pap">${o.pdf?`<div class="pg"><svg viewBox="0 0 1000 1000" aria-hidden="true"><g transform="translate(500 505) scale(.9) translate(-650 -395)">${glyph('#284E43')}</g></svg><b>${nm(o)}</b><i></i><i></i><i></i><i style="width:60%"></i><small>PDF</small></div>`:`<img src="${src(o.src)}" alt="${nm(o)}">`}</div><button class="btn" style="margin-top:12px" data-a="dopen" data-u="${esc(o.src)}">${t.opn}</button>${del?`<button class="more" style="margin:8px 0 0" data-a="ddel" data-id="${o.id}">${t.del}</button>`:''}`)}
 let shown=[],cur=0;
-function pic(id){shown=DB.album.filter(p=>flt==='all'||(flt==='v')===p.v);cur=shown.findIndex(p=>p.id===id);
+function pic(id){shown=DB.album.filter(p=>flt==='all'||(flt==='v')===p.v);cur=shown.findIndex(p=>p.id===id);if(cur<0){flt='all';shown=DB.album;cur=shown.findIndex(p=>p.id===id)}
 open($('view'),`<div class="vh"><p id="vt"></p><button class="x" data-a="close" aria-label="${t.close}">${I.x}</button></div><div class="rail" id="rail">${shown.map(p=>`<div>${p.v?`<video src="${src(p.src)}" ${p.th?`poster="${src(p.th)}"`:''} controls playsinline preload="none"></video>`:`<img src="${src(p.src)}" alt="" loading="lazy">`}</div>`).join('')}</div><div class="vb"><button data-a="go" data-n="-1">${t.prev}</button><button data-a="pdel">${t.del}</button><button data-a="go" data-n="1">${t.next}</button></div>`);
 const r=$('rail'),cap=()=>{$('vt').textContent=dl(shown[cur].d)+' '+shown[cur].d.slice(0,4)};r.scrollLeft=cur*r.clientWidth;cap();
 r.onscroll=()=>{const i=Math.round(r.scrollLeft/r.clientWidth);if(i!==cur&&shown[i]){r.children[cur].querySelector('video')?.pause();cur=i;cap()}}}
