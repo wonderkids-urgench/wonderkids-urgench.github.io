@@ -1,5 +1,7 @@
 // Запись ребёнка. Заявка уходит туда же, куда уходила со старого сайта: таблица «Заявки Wonder Kids» и группа в Telegram
 const ENDPOINT='https://script.google.com/macros/s/AKfycbxMYif1L3xjx54ge0MQdv3_FVZ83oiqoNiAOu9svBZcJWRmlv395DcRGC8TrJwyyS-pwg/exec';
+// Бот, приложение и кабинет получают заявку сразу, отдельно от таблицы: не ответил один адрес, дойдёт через другой
+const LEADS='https://xupegtdmbeqonegyvukl.supabase.co/functions/v1/leads';
 let who='',st=0,A={},E={},busy=false,sent=null;
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const er=k=>E[k]?`<em class="er" id="e-${k}">${E[k]}</em>`:'';
@@ -25,7 +27,8 @@ function step(n){st+=n;E={};if(st<0){who='';st=0}join(n);$('join').scrollTop=0;w
 window.openJoin=()=>{who=window.WANT==='kid'?'kid':'';fresh();join(0)};
 async function send(){if(busy)return;busy=true;const b=$('jb').querySelector('.btn.or');b.disabled=true;b.textContent=T('Отправляем…','Yuborilmoqda…');const n=new Date;
 const d={parent:A.pname.trim(),phone:PHONE(A.phone),child:A.cname.trim(),birth:A.cbirth,lang:A.lang,want:A.want.join(', '),note:(A.note||'').trim(),siteLang:L,website:A.website||'',created:`${iso(n)} ${String(n.getHours()).padStart(2,'0')}:${String(n.getMinutes()).padStart(2,'0')}`};
-try{await fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)});sent='ok'}catch{sent='fail'}busy=false;join(1);$('join').scrollTop=0;window.HOPJ=performance.now();focusH()}
+const go=(u,b,o)=>fetch(u,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(b),keepalive:true,...o});
+try{await Promise.any([go(ENDPOINT,d,{mode:'no-cors'}),go(LEADS,{...d,a:'new'}).then(r=>{if(!r.ok)throw 0})]);sent='ok'}catch{sent='fail'}busy=false;join(1);$('join').scrollTop=0;window.HOPJ=performance.now();focusH()}
 $('join').addEventListener('click',e=>{const w=e.target.closest('[data-who]');if(w){who='kid';fresh();join(1);$('join').scrollTop=0;window.HOPJ=performance.now();focusH()}else if(e.target.closest('[data-back]'))step(-1);else if(e.target.closest('[data-again]'))send()});
 $('join').addEventListener('input',e=>{const t=e.target,k=t.dataset.k||t.name;if('ok'in t.dataset){A.ok=t.checked;if(t.checked){delete E.ok;$('e-ok')?.remove()}return}
 if(k==='phone')phoneInput(t);

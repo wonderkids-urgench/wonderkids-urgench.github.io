@@ -1,6 +1,6 @@
 // «Не придёт», «Кто заберёт», «Дневник роста». Данные отдаёт функция Supabase care, подсказки умений в growdata.js
-import {$,I,ME,L,t,TODAY,_,pl,esc,dot,dow,mo,addD,dl,my,hm,buz,good,src,ava,api,run,head,open,close,toast,field,vals} from './lib.js?v=3cc0e34c';
-import {SKILL,HOME} from './growdata.js?v=3cc0e34c';
+import {$,I,ME,L,t,TODAY,_,pl,esc,dot,dow,mo,addD,dl,my,hm,buz,good,src,ava,api,run,head,open,close,toast,field,vals} from './lib.js?v=0dffdaa9';
+import {SKILL,HOME} from './growdata.js?v=0dffdaa9';
 export const post=(a,d)=>api(a,d,'care');
 let C=null,X=null;                             // родитель: C записи о ребёнке, X сам ребёнок {id, first, sex, born, photo, vis}
 let G=null,Y=null;                             // G группа воспитателя, Y сегодняшний день для руководителя и медсестры
