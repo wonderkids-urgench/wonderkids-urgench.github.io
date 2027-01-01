@@ -64,9 +64,9 @@ ys=calm||Math.abs(scrollY-ys)<.3?scrollY:ys+(scrollY-ys)*(1-Math.exp(-dt*7.5));i
 // фон и тексты
 const f=smooth(cl((tr-.25)/.5));A.set(BG[i](k));if(tr)A.lerp(Q.set(BG[i+1](0)),f);$('bg').style.background='#'+A.getHexString();
 inner.forEach((e,j)=>{const o=j===real.i?1-cl(real.tr*2.4):j===real.i+1?cl(real.tr*2.4-1.4):0;e.style.opacity=o;e.style.visibility=o>0?'visible':'hidden'});
-// фото класса: раскрывается на весь экран, потом камера входит в розовую башню
-const ph=$('photo'),op=i===0?tr:i===1?1:i===2?1:0;if(i<3&&op>0&&!(i===2)){ph.style.visibility='visible';const o=i===0?0:io(cl(k/.34)),e=i===0?smooth(tr):1,z=i===1?smooth(cl((k-.55)/.45)):0;const top=mix(mix(100,30,e),0,o),sd=mix(mob?12:30,0,o),bt=mix(i===0?mix(-60,18,e):18,0,o);ph.style.clipPath=`inset(${top}% ${sd}% ${bt}% ${sd}% round ${mix(34,0,o)}px)`;ph.style.opacity=1-smooth(cl((i===1?tr:0)*2.2));ph.firstChild.style.transformOrigin='47.2% 47%';ph.firstChild.style.objectPosition=mob?'46% 50%':'50% 50%';ph.firstChild.style.transform=`scale(${mix(1.12,1,o)*(1+z*(mob?2.2:4.2)+(i===1?tr:0)*1.5)})`}else ph.style.visibility='hidden';
-$('cap').style.opacity=cl((k-.28)/.1)*(1-cl((k-.55)/.12));
+// фото класса: раскрывается на весь экран, потом камера входит в розовую башню. На телефоне оно раскрывается ещё по дороге и проходится за один свайп
+const ph=$('photo'),op=i===0?tr:i===1?1:i===2?1:0;if(i<3&&op>0&&!(i===2)){ph.style.visibility='visible';const o=mob?(i===0?smooth(cl((tr-.4)/.6)):1):i===0?0:io(cl(k/.34)),e=i===0?smooth(tr):1,z=i===1?mob?smooth(k)*.25+tr*.7:smooth(cl((k-.55)/.45)):0;const top=mix(mix(100,30,e),0,o),sd=mix(mob?12:30,0,o),bt=mix(i===0?mix(-60,18,e):18,0,o);ph.style.clipPath=`inset(${top}% ${sd}% ${bt}% ${sd}% round ${mix(34,0,o)}px)`;ph.style.opacity=1-smooth(cl((i===1?tr:0)*2.2));ph.firstChild.style.transformOrigin='47.2% 47%';ph.firstChild.style.objectPosition=mob?'46% 50%':'50% 50%';ph.firstChild.style.transform=`scale(${mix(1.12,1,o)*(1+z*(mob?2.2:4.2)+(i===1?tr:0)*1.5)})`}else ph.style.visibility='hidden';
+$('cap').style.opacity=mob?1:cl((k-.28)/.1)*(1-cl((k-.55)/.12));
 if(i===2||i===1){const n=i===1?0:C.filter((_,j)=>tw(k,j)>.92).length;if($('cn').textContent!==String(n))$('cn').textContent=n}
 const z=i<3?0:i>3?4:cl(Math.floor(k*4.6-.3+.5),0,4);if(z!==zn){zn=z;ZA.forEach((a,j)=>{a.classList.toggle('o',j===z);a.setAttribute('aria-hidden',j!==z)});ZD.forEach((a,j)=>a.classList.toggle('o',j===z))}
 const d=dayAt(i<4?0:i>4?1:k),c=`${String(d.m/60|0).padStart(2,'0')}:${String(d.m%60).padStart(2,'0')}`;if(c!==clk)$('clock').textContent=clk=c;if(d.n!==evn){evn=d.n;$('ev').textContent=uz()?DU[d.n]:DAY[d.n][1];if(!calm)$('ev').animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:320,easing:'cubic-bezier(.23,1,.32,1)'})}
@@ -95,7 +95,7 @@ const hop=q=>{const f=q-Math.floor(q);return f<.3||f>.7?0:Math.sin((f-.3)/.4*Mat
 const beside=(cy,wide)=>{const u=cubeSize(cy,wide);return{x:2.9*u*1.13,y:cy-.58*u-u*.5,h:u*1.34}};
 const SPOT=[
 ()=>{if(mob){const r=low.getBoundingClientRect();return{x:vw*.8,y:r.top+(scrollY-ys)*0+8,h:vh*.17,wave:1}}const b=beside(H*.13,Wd*.74);return{...U(b),wave:1}},
-k=>{const r=cap.getBoundingClientRect(),h=vh*(mob?.17:.25),o=smooth(cl((k-.24)/.1))*(1-smooth(cl((k-.56)/.1)));return{x:r.left+r.width*(mob?.78:.86),y:mix(vh+h*1.15,r.top+4,o),h,wave:o}},
+k=>{const r=cap.getBoundingClientRect(),h=vh*(mob?.17:.25);if(mob)return{x:r.left+r.width*.78,y:r.top-inner[1].getBoundingClientRect().top+4,h,wave:1};const o=smooth(cl((k-.24)/.1))*(1-smooth(cl((k-.56)/.1)));return{x:r.left+r.width*(mob?.78:.86),y:mix(vh+h*1.15,r.top+4,o),h,wave:o}},
 k=>{const u=H*(mob?.42:.72)/55,h=vh*(mob?.2:.32),b=U({x:(mob?0:Wd*.23)+5*u,y:(mob?H*.17:-.25)-27.5*u,h:1}),done=k>.985;return{x:b.x+h*(mob?.42:.6),y:b.y+4,h,cheer:done?1:0,up:done?0:1,look:-1,lift:done?Math.abs(Math.sin(performance.now()/170))*.14:0}},
 k=>{const h=vh*(mob?.15:.27),q=k*4.6-.3;if(mob){const r=$('zones').getBoundingClientRect();return{x:vw*.82,y:r.top+18,h,up:1,look:-1,lift:hop(q)*.3}}return{...U({x:Wd*.23,y:-H*.45,h:1}),h,up:1,lift:hop(q)*.18,cheer:hop(q)>.05?1:0}},
 k=>{const w=Wd*(mob?.86:.78),s=Math.min(w/9*.72,.95),q=dayAt(k).q,b=Math.min(7,Math.floor(q)),x=b+smooth(cl((q-b-.3)/.4)),h=vh*(mob?.13:.17);return{...U({x:(x-4)*w/9,y:-H*(mob?.27:.33)+s*(.55+.62),h:1}),h,lift:hop(Math.min(q,7.999))*.16,look:.8}},

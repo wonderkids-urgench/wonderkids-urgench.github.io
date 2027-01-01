@@ -16,7 +16,7 @@ a{color:inherit}img{display:block;max-width:100%}button{font:inherit;color:inher
 @media(max-width:760px){.nav nav{display:none}}
 /* слои сцены */
 #bg,#photo,#gl{position:fixed;inset:0;width:100%;height:100%}#gl{pointer-events:none;z-index:1}#photo{overflow:hidden;visibility:hidden;will-change:clip-path}#photo img{width:100%;height:100%;object-fit:cover;will-change:transform}
-#home{position:relative;z-index:2}.sc{position:relative}.pin{position:sticky;top:0;height:100vh;height:100svh;padding:96px max(5vw,20px) 40px;max-width:1400px;margin:auto}
+#home{position:relative;z-index:2}.sc{position:relative}@media(max-width:760px){.s1{height:125vh!important}}.pin{position:sticky;top:0;height:100vh;height:100svh;padding:96px max(5vw,20px) 40px;max-width:1400px;margin:auto}
 .light,.light h2{color:var(--cream)}
 .s0 .low{position:absolute;left:max(5vw,20px);right:max(5vw,20px);bottom:clamp(28px,6vh,64px);display:flex;justify-content:space-between;align-items:end;gap:40px}
 .s0 h1{font-size:clamp(38px,6vw,86px);max-width:9.5em}.low>div{flex:0 0 330px;display:grid;gap:18px;justify-items:start}.low p{font-size:19px}
