@@ -1,10 +1,10 @@
 // Кабинет родителя
-import * as TY from './toys.js?v=3cc0e34c';
-import * as BB from './book.js?v=3cc0e34c';
-import * as PK from './peek.js?v=3cc0e34c';
-import * as CA from './care.js?v=3cc0e34c';
-import * as YD from './yard.js?v=3cc0e34c';import * as QZ from './quiz.js?v=3cc0e34c';
-import {$,tg,T,LOGO,I,glyph,NAV,paper,L,t,TODAY,_,pl,esc,som,dot,dow,mo,addD,addM,dimS,dl,my,hm,buz,good,src,api,run,head,open,close,toast,block,field,vals,setBoy} from './lib.js?v=3cc0e34c';
+import * as TY from './toys.js?v=0dffdaa9';
+import * as BB from './book.js?v=0dffdaa9';
+import * as PK from './peek.js?v=0dffdaa9';
+import * as CA from './care.js?v=0dffdaa9';
+import * as YD from './yard.js?v=0dffdaa9';import * as QZ from './quiz.js?v=0dffdaa9';
+import {$,tg,T,LOGO,I,glyph,NAV,paper,L,t,TODAY,_,pl,esc,som,dot,dow,mo,addD,addM,dimS,dl,my,hm,buz,good,src,api,run,head,open,close,toast,block,field,vals,setBoy} from './lib.js?v=0dffdaa9';
 export let DB=null;export const kidNo=()=>kidId;let peek=false;export const setPeek=v=>{peek=v};let kidId=0,mi='',flt='all';
 export const nav=()=>[['kid',t.nav[0],NAV[0]],['cal',t.nav[1],NAV[1]],['srv',t.nav4,NAV[2]],['alb',t.nav[2],NAV[3]],['doc',t.dc,NAV[4]]];
 export async function load(id=kidId){const care=()=>CA.post('home',{kid:+id}).catch(()=>null),[d,c]=peek&&id==='demo'?[await PK.load(id)]:await Promise.all([peek?PK.load(id):api('parent',{kid:id}),care()]);kidId=id;DB=d;DB.open=new Set(d.open);DB.V=Object.fromEntries(d.visits.map(v=>[v.day,v]));CA.setKid({...d.child,id:+id||0,vis:DB.V[TODAY]},c||d.care||null);setBoy(d.child.sex==='m');mi=mi||TODAY.slice(0,8)+'01'}

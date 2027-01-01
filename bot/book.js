@@ -1,7 +1,7 @@
 // «Живая книга»: путеводитель для семьи, который листают прямо в кабинете. Глава = мультик и несколько коротких страниц.
 // Тексты из путеводителя (programma-obshchaya/src), возрасты в bookdata.js, видео и картинки в book/
-import {$,I,L,t,_,buz,TODAY,dow} from './lib.js?v=3cc0e34c';
-import {AGES} from './bookdata.js?v=3cc0e34c';
+import {$,I,L,t,_,buz,TODAY,dow} from './lib.js?v=0dffdaa9';
+import {AGES} from './bookdata.js?v=0dffdaa9';
 const READY=['dni','den','kak','god','eda','uch'];
 const SEC={dni:[57,64],den:[36,43],kak:[37,39],god:[44,50],eda:[38,43],uch:[36,35]};
 const CH=[['dni','or','Первые дни в садике','Bogʻchadagi birinchi kunlar','Как привыкнуть без долгих слёз','Uzoq yigʻisiz qanday koʻnikish mumkin'],
