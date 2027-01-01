@@ -23,10 +23,10 @@ async function start(){
     let b=o.body;if(b instanceof FormData)b.set('init',i);else if(typeof b==='string')b=JSON.stringify({...JSON.parse(b),init:i});
     const r=await raw(u,{...o,body:b});if(r.status===401)till=0;return r};
   const doc=new DOMParser().parseFromString(await(await raw('../bot/index.html',{cache:'no-cache'})).text(),'text/html'),app=doc.querySelector('.app');if(!app)throw bad('net');
-  if(TRY)(await import('./proba.js?v=72e1d158')).proba(app,new URL('../',location.href).href);
+  if(TRY)(await import('./proba.js?v=b6d95d7f')).proba(app,new URL('../',location.href).href);
   const css=[...doc.querySelectorAll('link[rel=stylesheet]')].map(l=>l.getAttribute('href')).filter(h=>!/^https?:/.test(h)),js=[...doc.querySelectorAll('script[src]')].filter(s=>!/^https?:/.test(s.getAttribute('src')));
   const at=new URL('../bot/',location.href).href;
-  const wide=document.createElement('link');wide.rel='stylesheet';wide.href=new URL('desk.css?v=72e1d158',location.href).href;
+  const wide=document.createElement('link');wide.rel='stylesheet';wide.href=new URL('desk.css?v=b6d95d7f',location.href).href;
   await Promise.all([...css.map(h=>{const l=document.createElement('link');l.rel='stylesheet';l.href=at+h;return l}),wide].map(l=>new Promise(ok=>{l.onload=l.onerror=ok;document.head.append(l)})));
   const b=document.createElement('base');b.href=at;document.head.prepend(b);
   $('lcss').disabled=true;$('login').remove();document.body.prepend(app);
