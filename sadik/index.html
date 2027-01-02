@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Садик Wonder Kids: игра</title>
+<meta name="description" content="Садик Wonder Kids в Ургенче как игра: ходите по группам и двору, крутите бизиборды, играйте в крестики-нолики с Вонди.">
+<meta property="og:title" content="Садик Wonder Kids: игра"><meta property="og:image" content="https://wonderkids-urgench.github.io/site/img/maket.webp">
+<meta name="theme-color" content="#284E43"><link rel="icon" href="../site/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Lora:wght@600&family=Baloo+2:wght@700;800&display=swap">
+<link rel="stylesheet" href="game.css?v=1"></head><body>
+<div id="st">
+ <canvas id="cv" tabindex="0" aria-label="Садик в 3D"></canvas>
+ <div id="fade"></div>
+
+ <div id="hud" hidden>
+  <div class="tl"><a class="pill ic" id="home" href="../#bino" aria-label="На сайт"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 4l8 7.5M6.5 10v9h11v-9"/></svg></a><p class="pill" id="wh" aria-live="polite">Двор</p></div>
+  <div class="tr"><button class="pill" id="bs"><svg viewBox="0 0 24 24" class="f"><path d="m12 3 2.7 5.8 6.3.8-4.6 4.4 1.2 6.3L12 17.2l-5.6 3.1 1.2-6.3L3 9.6l6.3-.8z"/></svg><b id="ns">0/14</b></button><button class="pill" id="bm"><svg viewBox="0 0 24 24"><path d="m9 5-5 2v12l5-2 6 2 5-2V5l-5 2-6-2v12m6-10v12"/></svg><span data-uz="Xarita">Карта</span></button><button class="pill ic" id="bo" aria-label="Меню"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14"/></svg></button></div>
+  <div id="joy"><i></i></div>
+  <div id="act"><button id="bj" class="rd"><svg viewBox="0 0 24 24"><path d="M12 19V6m-5.5 5L12 5.500l5.500 5.500"/></svg><span data-uz="Sakrash">Прыжок</span></button><button id="br" class="rd big" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M13 4.500a1.600 1.600 0 1 0 .1 0M5 10l4-2.500 4 1-2.500 5 3.500 2.500-.5 4.500M10.500 13.500 8.500 17H4.500M13 8.500l2.500 3 3.500-.5"/></svg><span data-uz="Yugurish">Бег</span></button><button id="bl" class="rd" aria-label="Повернуть влево"><svg viewBox="0 0 24 24"><path d="M9.500 5 4.500 10l5 5M5 10h8.500a5.500 5.500 0 0 1 0 11H11" transform="translate(0 -1.500)"/></svg></button><button id="bt" class="rd" aria-label="Повернуть вправо"><svg viewBox="0 0 24 24"><path d="m14.500 5 5 5-5 5M19 10h-8.500a5.500 5.500 0 0 0 0 11H13" transform="translate(0 -1.500)"/></svg></button></div>
+  <button id="go" hidden><svg viewBox="0 0 24 24" class="f"><path d="M8 5v14l11-7z"/></svg><span></span></button>
+ </div>
+
+ <div id="say" hidden><img src="img/vondi-wave.webp?v=2" alt=""><p></p></div>
+
+ <div id="toy" hidden><div class="tl"><p class="pill" id="tn"></p></div><div class="tr"><button class="pill" id="ta" data-uz="Qaytadan">Заново</button><button class="pill g" id="tx" data-uz="Yopish">Закрыть</button></div></div>
+ <div id="star" hidden><svg viewBox="0 0 24 24"><path d="m12 2 3 6.300 7 .9-5.100 4.800 1.300 6.900L12 17.500l-6.200 3.400 1.300-6.900L2 9.200l7-.9z"/></svg></div>
+
+ <div class="sh" id="map" hidden role="dialog" aria-label="Карта"><div class="hd"><div class="tb"><button data-f="0" data-uz="Hovli">Двор</button><button data-f="1" data-uz="1-qavat">1 этаж</button><button data-f="2" data-uz="2-qavat">2 этаж</button><button data-f="3" data-uz="Oʻyinchoqlar">Игрушки</button></div><button class="cl" data-close data-uz="Yopish">Закрыть</button></div><div id="mb"></div></div>
+
+ <div class="sh sm" id="menu" hidden role="dialog" aria-label="Меню"><div class="hd"><h2 data-uz="Menyu">Меню</h2><button class="cl" data-close data-uz="Yopish">Закрыть</button></div>
+  <button id="mo" data-uz="Bogʻchaga tashqaridan qarash">Посмотреть садик снаружи</button><button id="ms"></button><button id="ml"></button><button id="mq"></button><button id="mf" data-uz="Toʻliq ekran">На весь экран</button>
+  <p class="vt" data-uz="Versiya">Версия</p><div class="sw"><a class="old" href="../maket/" data-uz="Eski versiya">Старая версия</a><b data-uz="Yangilangan">Обновлённая</b></div></div>
+
+ <div id="orb" hidden><div class="tl"><button class="pill g" id="oi" data-uz="Bogʻchaga kirish">Войти в садик</button></div><p class="pill tip" data-uz="Aylantirish uchun torting, yaqinlashtirish uchun barmoqlarni yoying">Тяните, чтобы покрутить. Двумя пальцами приблизить.</p></div>
+
+ <div id="start"><div class="bx"><h1><span>Wonder Kids</span><em data-uz="Bogʻcha bo‘ylab sayohat">Прогулка по садику</em></h1>
+  <p data-uz="Guruhlar va hovli boʻylab yuring, 14 ta oʻyinchoqni toping va Vondi bilan oʻynang.">Ходите по группам и двору, найдите 14 игрушек и поиграйте с Вонди.</p>
+  <button id="play" disabled><i></i><span data-uz="Yuklanmoqda">Загружаем</span></button>
+  <div class="sw"><a class="old" href="../maket/" data-uz="Eski versiya">Старая версия</a><b data-uz="Yangilangan">Обновлённая</b></div></div><img src="img/vondi-wave.webp?v=2" alt="Зайчик Вонди"><button class="pill lg" id="sl">UZ</button><a class="pill ic hm" href="../#bino" aria-label="На сайт"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 4l8 7.5M6.500 10v9h11v-9"/></svg></a></div>
+ <div id="err" hidden><p data-uz="Bu qurilmada yangi versiya ochilmadi.">Это устройство не смогло открыть новую версию.</p><a class="pill g" href="../maket/" data-uz="Eski versiyani ochish">Открыть старую версию</a></div>
+</div>
+<script type="module" src="game.js?v=1"></script></body></html>
