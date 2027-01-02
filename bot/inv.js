@@ -1,5 +1,5 @@
 // Инвентарь: что есть в садике, где лежит, пересчёт по группам, что пропало. Открывается только у руководителя
-import {$,I,L,t,TODAY,_,pl,esc,som,dl,my,addM,buz,good,api,run,head,open,close,toast,field,chips,vals,src} from './lib.js?v=6ba87ed7';
+import {$,I,L,t,TODAY,_,pl,esc,som,dl,my,addM,buz,good,api,run,head,open,close,toast,field,chips,vals,src} from './lib.js?v=8cc8dcaf';
 let D=null,q='',cat='',cnt=0,C={},form=null,pic=null,mon='';
 const CAT=()=>({mont:_('Монтессори','Montessori'),toy:_('Игрушки','Oʻyinchoqlar'),book:_('Книги','Kitoblar'),sport:_('Спорт','Sport'),furn:_('Мебель','Mebel'),tech:_('Техника','Texnika'),kit:_('Кухня и посуда','Oshxona va idishlar'),tex:_('Текстиль','Toʻqimachilik'),stat:_('Канцтовары','Kanselyariya'),oth:_('Другое','Boshqa')});
 const num=s=>+String(s).replace(/\D/g,''),nm=i=>esc(L==='uz'&&i.uz||i.name),item=id=>D.items.find(i=>i.id===+id),place=id=>D.places.find(p=>p.id===+id),pn=id=>esc(place(id)?.[L]||''),none=s=>`<p class="cap mid">${s}</p>`;

@@ -1,12 +1,12 @@
 // Экраны приложения на телефоне: «Сегодня», «Вместе», страничка ребёнка, оплата, уведомления, настройки.
 // Загружаются только когда страницу открыл app/ (есть window.WK_APP). Остальное берётся из тех же файлов, что и у бота
-import * as P from './parent.js?v=6ba87ed7';
-import * as CA from './care.js?v=6ba87ed7';
-import * as RD from './ride.js?v=6ba87ed7';
-import * as YD from './yard.js?v=6ba87ed7';
-import * as QZ from './quiz.js?v=6ba87ed7';
-import * as BB from './book.js?v=6ba87ed7';
-import {$,I,LOGO,glyph,ME,L,t,TODAY,_,pl,esc,som,dot,dow,mo,addD,dl,my,hm,buz,good,src,api,run,head,open,close,toast,block} from './lib.js?v=6ba87ed7';
+import * as P from './parent.js?v=8cc8dcaf';
+import * as CA from './care.js?v=8cc8dcaf';
+import * as RD from './ride.js?v=8cc8dcaf';
+import * as YD from './yard.js?v=8cc8dcaf';
+import * as QZ from './quiz.js?v=8cc8dcaf';
+import * as BB from './book.js?v=8cc8dcaf';
+import {$,I,LOGO,glyph,ME,L,t,TODAY,_,pl,esc,som,dot,dow,mo,addD,dl,my,hm,buz,good,src,api,run,head,open,close,toast,block} from './lib.js?v=8cc8dcaf';
 const AP=window.WK_APP,IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
 const css=document.createElement('link');css.rel='stylesheet';css.href=new URL('appx.css'+new URL(import.meta.url).search,import.meta.url).href;document.head.append(css);
 let ui=null,who=[],cur='';
