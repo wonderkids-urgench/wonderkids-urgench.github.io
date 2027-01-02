@@ -1,5 +1,5 @@
 // Заявки на место в садике: с сайта и из группы Telegram «Заявки Wonder Kids». Отметки общие: поставили здесь, видно в группе и в таблице, и наоборот
-import {$,I,L,t,TODAY,_,pl,esc,dl,good,api,run,head,open,close,toast} from './lib.js?v=6ba87ed7';
+import {$,I,L,t,TODAY,_,pl,esc,dl,good,api,run,head,open,close,toast} from './lib.js?v=8cc8dcaf';
 let A=null,on=false,bad=false,top='kid',f='',q='';
 export const load=()=>api('list',{},'leads').then(r=>{A=r.leads;on=r.linked;bad=false}).catch(e=>{if(e.code!=='net'&&!A)console.error(e);bad=!A});
 export const fresh=()=>(A||[]).filter(x=>x.s==='new').length,tab=()=>top;
