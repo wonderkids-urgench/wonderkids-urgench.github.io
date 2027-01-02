@@ -64,12 +64,12 @@ async function start(){
   const go=u=>window.open(u,'_blank',u.startsWith('blob:')?'':'noopener'),none=()=>{},tc=document.querySelector('meta[name=theme-color]');
   window.WK_APP={demo:DEMO,lock,out:leave,tint:c=>{tc.content=c}};
   window.Telegram={WebApp:{get initData(){return DEMO?'proba':init},initDataUnsafe:{user:{language_code:L}},ready:none,expand:none,openLink:go,openTelegramLink:go,BackButton:{show:none,hide:none,onClick:none},HapticFeedback:AND?{selectionChanged:()=>navigator.vibrate?.(8),notificationOccurred:()=>navigator.vibrate?.(20)}:undefined}};
-  if(!DEMO)window.fetch=async(u,o)=>{if(typeof u!=='string'||!o?.body||!u.startsWith(BASE)||!/^(bot|toys|care|yard|quiz|peek|push|leads)$/.test(u.slice(BASE.length)))return raw(u,o);
+  if(!DEMO)window.fetch=async(u,o)=>{if(typeof u!=='string'||!o?.body||!u.startsWith(BASE)||!/^(bot|toys|care|ride|yard|quiz|peek|push|leads)$/.test(u.slice(BASE.length)))return raw(u,o);
     let i;try{i=await fresh()}catch(e){if(e.code==='auth')location.reload();throw e}
     let b=o.body;if(b instanceof FormData)b.set('init',i);else if(typeof b==='string')b=JSON.stringify({...JSON.parse(b),init:i});
     const r=await raw(u,{...o,body:b});if(r.status===401)till=0;return r};
   let html;try{html=await(await raw('../bot/index.html')).text()}catch{throw bad('net')}const doc=new DOMParser().parseFromString(html,'text/html'),app=doc.querySelector('.app');if(!app)throw bad('net');
-  if(DEMO)(await import('../kabinet/proba.js?v=c1a7e20b')).proba(app,new URL('../',location.href).href);
+  if(DEMO)(await import('../kabinet/proba.js?v=r1de0001')).proba(app,new URL('../',location.href).href);
   started=true;const at=new URL('../bot/',location.href).href,loc=h=>h&&!/^https?:/.test(h);
   await Promise.all([...doc.querySelectorAll('link[rel=stylesheet]')].map(l=>l.getAttribute('href')).filter(loc).map(h=>new Promise(ok=>{const l=document.createElement('link');l.rel='stylesheet';l.href=at+h;l.onload=l.onerror=ok;document.head.append(l)})));
   const b=document.createElement('base');b.href=at;document.head.prepend(b);$('lcss').disabled=true;$('root').remove();document.body.prepend(app);

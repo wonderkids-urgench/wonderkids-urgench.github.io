@@ -18,12 +18,12 @@ async function start(){
   let mine=0;if(!TRY)try{mine=localStorage.getItem('wk-lang-mine');localStorage.removeItem('wk-lang-mine')}catch{}if(mine)await raw(BASE+'bot',{method:'POST',body:JSON.stringify({a:'lang',init,lang:window.L})}).catch(()=>0);
   const go=u=>window.open(u,'_blank',u.startsWith('blob:')?'':'noopener'),none=()=>{};
   window.Telegram={WebApp:{get initData(){return TRY?'proba':init},initDataUnsafe:{user:{language_code:window.L}},ready:none,expand:none,openLink:go,openTelegramLink:go,BackButton:{show:none,hide:none,onClick:none}}};
-  if(!TRY)window.fetch=async(u,o)=>{if(typeof u!=='string'||!o?.body||!u.startsWith(BASE)||!/^(bot|toys|care|yard|quiz|peek|leads)$/.test(u.slice(BASE.length)))return raw(u,o);
+  if(!TRY)window.fetch=async(u,o)=>{if(typeof u!=='string'||!o?.body||!u.startsWith(BASE)||!/^(bot|toys|care|ride|yard|quiz|peek|leads)$/.test(u.slice(BASE.length)))return raw(u,o);
     let i;try{i=await fresh()}catch(e){if(e.code==='auth')home();throw e}
     let b=o.body;if(b instanceof FormData)b.set('init',i);else if(typeof b==='string')b=JSON.stringify({...JSON.parse(b),init:i});
     const r=await raw(u,{...o,body:b});if(r.status===401)till=0;return r};
   const doc=new DOMParser().parseFromString(await(await raw('../bot/index.html',{cache:'no-cache'})).text(),'text/html'),app=doc.querySelector('.app');if(!app)throw bad('net');
-  if(TRY)(await import('./proba.js?v=c1a7e20b')).proba(app,new URL('../',location.href).href);
+  if(TRY)(await import('./proba.js?v=r1de0001')).proba(app,new URL('../',location.href).href);
   const css=[...doc.querySelectorAll('link[rel=stylesheet]')].map(l=>l.getAttribute('href')).filter(h=>!/^https?:/.test(h)),js=[...doc.querySelectorAll('script[src]')].filter(s=>!/^https?:/.test(s.getAttribute('src')));
   const at=new URL('../bot/',location.href).href;
   const wide=document.createElement('link');wide.rel='stylesheet';wide.href=new URL('desk.css?v=c1a7e20b',location.href).href;

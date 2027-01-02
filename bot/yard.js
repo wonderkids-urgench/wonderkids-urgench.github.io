@@ -1,5 +1,5 @@
 // «Наш двор»: закрытая лента семей. Данные отдаёт функция Supabase yard, фото и видео она берёт из закрытой группы Telegram
-import {$,tg,I,L,t,_,pl,esc,glyph,api,run,errText,open,close,isOpen,head,toast,field,vals,buz,good,src} from './lib.js?v=0dffdaa9';
+import {$,tg,I,L,t,_,pl,esc,glyph,api,run,errText,open,close,isOpen,head,toast,field,vals,buz,good,src} from './lib.js?v=6ba87ed7';
 const call=(a,d)=>api(a,d,'yard'),mu=q=>q?window.WK_API.replace(/bot$/,'yard')+q:'';
 let B=null,X={staff:false,peek:false},ALB=[],GR={},skew=0;          // B ответ boot, X чей кабинет открыт, ALB альбом ребёнка из бота
 const P=new Map(),F=new Map();                                       // записи и люди, которых уже прислал сервер

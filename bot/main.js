@@ -1,12 +1,12 @@
-import {$,tg,mark,glyph,LOGO,ME,L,t,_,esc,api,run,open,close,isOpen,setLang,setMe,setBoy,toast,block,head} from './lib.js?v=0dffdaa9';
-import * as P from './parent.js?v=0dffdaa9';
-import * as S from './staff.js?v=0dffdaa9';
-import * as TY from './toys.js?v=0dffdaa9';
-import * as BB from './book.js?v=0dffdaa9';
-import * as PK from './peek.js?v=0dffdaa9';
-import * as CA from './care.js?v=0dffdaa9';
-import * as YD from './yard.js?v=0dffdaa9';
-import * as QZ from './quiz.js?v=0dffdaa9';
+import {$,tg,mark,glyph,LOGO,ME,L,t,_,esc,api,run,open,close,isOpen,setLang,setMe,setBoy,toast,block,head} from './lib.js?v=6ba87ed7';
+import * as P from './parent.js?v=6ba87ed7';
+import * as S from './staff.js?v=6ba87ed7';
+import * as TY from './toys.js?v=6ba87ed7';
+import * as BB from './book.js?v=6ba87ed7';
+import * as PK from './peek.js?v=6ba87ed7';
+import * as CA from './care.js?v=6ba87ed7';
+import * as YD from './yard.js?v=6ba87ed7';
+import * as QZ from './quiz.js?v=6ba87ed7';
 let mode='',tab='',at=0,back=null;           // mode: staff, id ребёнка или peek (руководитель смотрит как родитель)
 let X=null;                                  // экраны приложения на телефоне (appx.js), в боте и на сайте их нет
 const V=()=>mode==='staff'?S:X||P,H=()=>X?'day':'kid';
@@ -45,6 +45,7 @@ async function start(){
   // Кнопка из сообщения бота открывает сразу нужный экран: ?go=grow&kid=12
   const q=new URLSearchParams(go);go='';const k=m.kids.find(k=>String(k.id)===q.get('kid')),to=q.get('go');
   if(k&&(X?/^(day|cal|alb|srv|doc|kid|pay|grow|pick)$/:/^(grow|pick)$/).test(to)&&await as(k.id)!==false)return to==='day'?true:show(to);
+  if(k&&to==='ride'&&await as(k.id)!==false)return true;
   if(to==='yard'){const st=m.staff&&(q.get('tab')==='care'||!m.kids.length);if(await as(st?'staff':m.kids[0].id)!==false&&await YA('enter',{k:q.get('tab')==='care'?'care':'feed'})!==false&&+q.get('post'))return YA('one',{id:q.get('post')});return}
   if(to==='ords'&&/^(admin|director)$/.test(m.staff?.role)&&await as('staff')!==false)return show('ords');
   const ok=await as(m.staff?'staff':m.kids[0].id);return ok!==false&&to==='quiz'?quiz(+q.get('game')||0):ok}
@@ -65,4 +66,4 @@ $('splash').innerHTML=`<svg viewBox="240 12 820 766"><path class="ln" pathLength
 if(tg){tg.ready();tg.expand();for(const f of['setHeaderColor','setBackgroundColor','setBottomBarColor'])try{tg[f]?.('#F8F1E4')}catch{}tg.disableVerticalSwipes?.();tg.BackButton?.onClick(close)}
 let l0;try{l0=localStorage.wkLang}catch{}setLang(l0||(tg?.initDataUnsafe?.user?.language_code==='ru'?'ru':'uz'));
 if(window.WK_APP)window.WK_APP.go=q=>{go='?'+q;return start()};    // нажали на уведомление, а приложение уже открыто
-Promise.all([(window.WK_APP?import('./appx.js?v=0dffdaa9').then(m=>{X=m;X.init(ui)}):Promise.resolve()).then(start),new Promise(r=>setTimeout(r,1350))]).finally(()=>$('splash').classList.add('bye'));
+Promise.all([(window.WK_APP?import('./appx.js?v=6ba87ed7').then(m=>{X=m;X.init(ui)}):Promise.resolve()).then(start),new Promise(r=>setTimeout(r,1350))]).finally(()=>$('splash').classList.add('bye'));

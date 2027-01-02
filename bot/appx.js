@@ -1,11 +1,12 @@
 // Экраны приложения на телефоне: «Сегодня», «Вместе», страничка ребёнка, оплата, уведомления, настройки.
 // Загружаются только когда страницу открыл app/ (есть window.WK_APP). Остальное берётся из тех же файлов, что и у бота
-import * as P from './parent.js?v=0dffdaa9';
-import * as CA from './care.js?v=0dffdaa9';
-import * as YD from './yard.js?v=0dffdaa9';
-import * as QZ from './quiz.js?v=0dffdaa9';
-import * as BB from './book.js?v=0dffdaa9';
-import {$,I,LOGO,glyph,ME,L,t,TODAY,_,pl,esc,som,dot,dow,mo,addD,dl,my,hm,buz,good,src,api,run,head,open,close,toast,block} from './lib.js?v=0dffdaa9';
+import * as P from './parent.js?v=6ba87ed7';
+import * as CA from './care.js?v=6ba87ed7';
+import * as RD from './ride.js?v=6ba87ed7';
+import * as YD from './yard.js?v=6ba87ed7';
+import * as QZ from './quiz.js?v=6ba87ed7';
+import * as BB from './book.js?v=6ba87ed7';
+import {$,I,LOGO,glyph,ME,L,t,TODAY,_,pl,esc,som,dot,dow,mo,addD,dl,my,hm,buz,good,src,api,run,head,open,close,toast,block} from './lib.js?v=6ba87ed7';
 const AP=window.WK_APP,IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
 const css=document.createElement('link');css.rel='stylesheet';css.href=new URL('appx.css'+new URL(import.meta.url).search,import.meta.url).href;document.head.append(css);
 let ui=null,who=[],cur='';
@@ -69,7 +70,7 @@ for(let h=8;h*60<=D.end;h+=2)if(h*60>=D.bg)hrs.push(h);
 return `<section class="x-hero ${D.kind==='day'?'':'x-st'}" id="xh"><div class="x-who">${P.photo(c)}<span>${name()}<small>${_(t.wl[dow(TODAY)][0].toUpperCase()+t.wl[dow(TODAY)].slice(1)+', '+dl(TODAY),dl(TODAY)+', '+t.wl[dow(TODAY)])}</small></span><button class="x-bell" data-a="xnews" aria-label="${_('Новости','Yangiliklar')}">${IC.bell}${fresh()?'<i></i>':''}</button></div>
 <div class="x-stt" id="xst"></div><span id="xo"></span><span id="xbk"></span>${D.kind==='day'?`<div class="x-way"><div class="x-plank">${events().map(e=>`<b class="${e.m>D.n?'nx':''}" style="left:${pct(e.m)}"></b>`).join('')}<input type="range" id="xb" min="${D.bg}" max="${D.end}" step="2" value="${D.n}" aria-label="${_('Время дня','Kun vaqti')}"></div><div class="x-hrs num">${hrs.map(h=>`<span style="left:${pct(h*60)}">${h}</span>`).join('')}</div></div>`:''}</section>
 ${chips()}<div class="x-qa"><button data-a="absOpen">${im('vondi-oops')}${CA.state()?.abs.length?_('Предупредили','Xabar berilgan'):_('Не придёт','Kelmaydi')}</button><button data-a="tab" data-k="pick">${im('key')}${_('Кто заберёт','Kim olib ketadi')}</button>${late&&!ord&&dow(TODAY)<5?`<button data-a="srv" data-id="${late.id}">${im('lamp')}${_('Продлёнка','Kechki guruh')}</button>`:`<button data-a="tab" data-k="srv">${im('lamp')}${t.nav4}</button>`}</div>
-${ask()}${d?`<button class="w x-due" data-a="tab" data-k="pay">${im('orange')}<span>${old?_('К оплате сейчас','Hozir toʻlash kerak'):P.by10()}<strong class="num">${som(d)} ${t.cur}</strong></span>${IC.r}</button>`:''}
+${RD.widget(P.DB.V[TODAY])}${ask()}${d?`<button class="w x-due" data-a="tab" data-k="pay">${im('orange')}<span>${old?_('К оплате сейчас','Hozir toʻlash kerak'):P.by10()}<strong class="num">${som(d)} ${t.cur}</strong></span>${IC.r}</button>`:''}
 ${A.length?`<h2 class="mth">${_('Снимки дня','Kun suratlari')}</h2><div class="x-phs">${A.slice(0,3).map(p=>`<button data-a="pic" data-id="${p.id}" aria-label="${_('Открыть снимок','Suratni ochish')}">${p.th?`<img src="${src(p.th)}" alt="">`:''}${p.v?`<span class="pl">${I.play}</span>`:''}</button>`).join('')}</div>`:''}
 <h2 class="mth">${_('День по часам','Kun soatma-soat')}</h2><ul class="x-ev" id="xe"></ul>`}
 
