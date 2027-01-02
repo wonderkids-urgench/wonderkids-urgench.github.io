@@ -1,5 +1,5 @@
 // Служба приложения: быстрый запуск и уведомления. Данные садика здесь не хранятся, только сами экраны и картинки
-const V='wk-app-2',SHELL=['./','app.css?v=1','app.js?v=2','icon-180.png','../bot/config.js','../bot/img/vondi-wave.webp'];
+const V='wk-app-3',SHELL=['./','app.css?v=1','app.js?v=3','icon-180.png','../bot/config.js','../bot/img/vondi-wave.webp'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 const keep=async(k,r)=>{if(r.status===200&&r.type!=='opaque'){const c=await caches.open(V);await c.put(k,r.clone())}return r};

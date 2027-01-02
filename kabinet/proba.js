@@ -51,6 +51,7 @@ const post=p=>{const c=p.coms.at(-1),L=p.likes,my=ownP(p);return{id:p.id,f:p.f,t
 const list=A=>({posts:A.map(post),people:people(),more:false}),live=()=>P.filter(p=>!p.del).sort((a,b)=>b.t-a.t),P1=i=>{const p=P.find(p=>p.id===+i&&!p.del);if(!p)throw new Stop();return p};
 
 // ---------- ответы ----------
+let RD=null;
 const only=()=>need(0,'Это работает в настоящем кабинете, у семей садика.','Bu haqiqiy kabinetda, bogʻcha oilalarida ishlaydi.');
 const A={
 toys:{'':()=>({off:[]})},
@@ -63,6 +64,9 @@ absAdd:d=>{const days=[];need(d.d1>=TODAY&&d.d2>=d.d1&&d.d2<=add(TODAY,92),'Пр
 absDel:d=>{for(let i=visits.length;i--;)if(visits[i].abs===+d.id)visits.splice(i,1);return drop(C,'abs',{id:d.id})},
 trSave:d=>{const x={kid:1,name:d.name,rel:d.rel,phone:d.phone||'',once:d.once||null},p=pic(d.file);if(d.id){const o=C.trusted.findIndex(q=>q.id===+d.id);C.trusted[o]={id:+d.id,photo:p||C.trusted[o].photo,...x}}else{room('tr');C.trusted.push({id:nid(),photo:p,...x})}return {}},trDel:d=>drop(C,'trusted',d),
 growAdd:d=>{room('grow');const id=nid();C.grow.push({id,day:TODAY,area:d.area,ru:d.ru,uz:d.uz||d.ru,photo:pic(d.file),home:true,liked:false,who:null});return{id,sent:0}},growDel:d=>drop(C,'grow',d),growLike:d=>{const g=C.grow.find(g=>g.id===+d.id);if(g)g.liked=!!d.on;return {}}},
+// «Подъезжаю»: воспитателя изображает таймер. Через 8 секунд собирает, через 20 ребёнок одет
+ride:{home:()=>{const r=RD&&{...RD,state:Date.now()-RD.t>2e4?'ready':Date.now()-RD.t>8e3?'seen':'go'};return{now:Date.now(),here:true,sibs:[],ride:r||null,parents:C.parents.map(p=>({id:p.id,name:p.name,me:true})),trusted:C.trusted.filter(x=>!x.once||x.once===TODAY)}},
+go:d=>{const t=d.kind==='t',p=(t?C.trusted:C.parents).find(x=>x.id===+d.who)||C.parents[0];RD={eta:Date.now()+d.min*6e4,kind:t?'t':'p',who:p.id,name:p.name,rel:t?p.rel:'par',here:false,told:true,t:RD?RD.t:Date.now()};return{sent:1,skip:[]}},here:()=>{if(RD)RD.here=true;return{sent:1}},off:()=>{RD=null;return{sent:1}}},
 quiz:{boot:()=>({me:{id:1,name:T('Семья Лолы','Lola oilasi'),mute:true},games:[],week:[],seen:0,all:601}),seen:()=>({seen:[]}),mark:()=>({}),
 new:()=>need(0,'С другими семьями играют родители садика. А с компьютером можно прямо сейчас.','Boshqa oilalar bilan bogʻcha ota-onalari oʻynaydi. Kompyuter bilan esa hoziroq oʻynash mumkin.')},
 yard:{boot:()=>({now:Date.now(),on:true,store:true,fresh:live().filter(p=>p.t>ago(24)).length,bell:0,rep:0,me:{id:ME,blog:F[1].blog,stop:false,par:true,office:false,dir:false,groups:[2]},people:people()}),

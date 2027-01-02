@@ -1,6 +1,6 @@
 // «Крути-ка!»: семейная викторина. С другой семьёй играют через функцию Supabase quiz, она же проверяет ответы.
 // Вдвоём на одном телефоне и с компьютером игра идёт здесь, вопросы берутся из quiz/q.json
-import {$,L,_,pl,esc,open,close,isOpen,head,toast,errText,api,field,vals} from './lib.js?v=0dffdaa9';
+import {$,L,_,pl,esc,open,close,isOpen,head,toast,errText,api,field,vals} from './lib.js?v=6ba87ed7';
 const CR='#FFF6E3',INK='#22302A';
 const C=[ // темы: ключ, цвет, цвет текста, название, герой
 ['uz','#3F8076',CR,['Узбекские сказки','Oʻzbek ertaklari'],['Аист Лайлак','Laylak']],
