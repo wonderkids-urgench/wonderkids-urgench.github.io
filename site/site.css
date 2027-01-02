@@ -99,3 +99,4 @@ fieldset{border:0;margin:0;padding:0;display:grid;gap:10px}legend{font-weight:50
 .hpt{position:absolute;left:-9999px;width:1px;height:1px}.btn:disabled{opacity:.6}
 @media(max-width:760px){.nav .lng{margin-right:-6px;min-width:42px}.two a{grid-template-columns:110px 1fr;column-gap:14px;padding:16px;align-content:center}.two a img{grid-row:1/3}}
 @media(max-width:480px){.nav .brand b{display:none}}
+.cbs{display:flex;flex-wrap:wrap;gap:10px}.cbs .vb{gap:10px;padding:0 24px}.cbs .vb svg{flex:none}@media(max-width:760px){.cbs{gap:8px}.cbs .btn{min-height:48px;padding:0 20px}}

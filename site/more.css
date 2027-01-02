@@ -245,3 +245,4 @@
 .vdlg video{display:block;width:100%;aspect-ratio:16/9;background:#000}
 @media(max-width:620px){.vdlg{width:calc(100vw - 16px);border-radius:18px}.vh{padding:8px 8px 8px 14px;gap:8px}.vh p{display:none}.vl{margin-right:auto}}
 @media(prefers-reduced-motion:reduce){.vdlg[open]{animation:none}}
+@media(max-width:620px){.vdlg.bot .vh p{display:block;font-size:16px}}
